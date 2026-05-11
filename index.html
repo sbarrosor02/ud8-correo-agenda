@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UD8 – Gestión de Correo y Agenda | SMR</title>
+<style>
+:root {
+  --p:#0a4f8c; --pl:#1a7fd4; --ac:#e67300; --al:#ff9420;
+  --bg:#f0f5fb; --cb:#fff; --tx:#1a2332; --mu:#5a6a7a;
+  --bd:#dde4f0; --ok:#1a9e4a; --er:#c0392b;
+  --r:12px; --sh:0 4px 24px rgba(10,79,140,.10);
+  --shl:0 8px 40px rgba(10,79,140,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.65}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(10,57,102,.97);backdrop-filter:blur(12px);
+  height:58px;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 16px rgba(0,0,0,.25)}
+.logo{color:#fff;font-weight:800;font-size:.95rem;letter-spacing:.3px}
+.logo span{color:var(--al)}
+nav ul{list-style:none;display:flex;gap:.4rem}
+nav ul a{color:rgba(255,255,255,.82);text-decoration:none;font-size:.82rem;font-weight:600;
+  padding:.35rem .8rem;border-radius:6px;transition:all .2s}
+nav ul a:hover{background:rgba(255,255,255,.14);color:#fff}
+.hbg{display:none;cursor:pointer;color:#fff;font-size:1.5rem;background:none;border:none}
+@media(max-width:720px){
+  nav ul{display:none;position:fixed;top:58px;left:0;right:0;flex-direction:column;
+    background:#08406f;padding:1rem;gap:.2rem;z-index:99}
+  nav ul.open{display:flex}
+  .hbg{display:block}
+}
+
+/* ── HERO ── */
+#hero{background:linear-gradient(135deg,#08396e 0%,#1a7fd4 55%,#0b2f57 100%);
+  color:#fff;padding:5.5rem 2rem 4.5rem;text-align:center;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='52' height='52' viewBox='0 0 52 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.035'%3E%3Cpath d='M10 10h4v4h-4zm14 0h4v4h-4zm14 0h4v4h-4zM3 17h4v4H3zm14 0h4v4h-4zm14 0h4v4h-4zm14 0h4v4h-4z'/%3E%3C/g%3E%3C/svg%3E")}
+.badge{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);
+  color:#fff;padding:.28rem 1rem;border-radius:999px;font-size:.75rem;font-weight:700;
+  letter-spacing:1.2px;text-transform:uppercase;margin-bottom:1.4rem}
+#hero h1{font-size:clamp(1.75rem,5vw,3rem);font-weight:900;line-height:1.18;margin-bottom:.9rem;
+  text-shadow:0 2px 14px rgba(0,0,0,.22)}
+#hero p{font-size:clamp(.95rem,2.2vw,1.15rem);opacity:.88;max-width:580px;margin:0 auto 2.4rem}
+.hero-stats{display:flex;justify-content:center;gap:1.25rem;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);
+  padding:.9rem 1.4rem;min-width:110px}
+.stat b{font-size:1.9rem;font-weight:900;display:block}
+.stat small{font-size:.75rem;opacity:.75}
+
+/* ── COMMON ── */
+section{padding:5rem 2rem}
+.wrap{max-width:1080px;margin:0 auto}
+.sh{text-align:center;margin-bottom:2.8rem}
+.tag{display:inline-block;background:var(--p);color:#fff;font-size:.72rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;padding:.28rem 1rem;border-radius:999px;margin-bottom:.7rem}
+.sh h2{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:900;color:var(--p);margin-bottom:.4rem}
+.sh p{color:var(--mu);max-width:520px;margin:0 auto;font-size:.93rem}
+
+/* ── TABS ── */
+#sesiones{background:#fff}
+.tabs-nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem}
+.tb{background:var(--bg);border:2px solid var(--bd);color:var(--mu);padding:.55rem 1.15rem;
+  border-radius:999px;cursor:pointer;font-size:.87rem;font-weight:700;transition:all .22s}
+.tb:hover{border-color:var(--pl);color:var(--p)}
+.tb.on{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 4px 14px rgba(10,79,140,.3)}
+.tc{display:none;animation:fi .32s ease}
+.tc.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sc{background:var(--bg);border-radius:var(--r);padding:1.8rem;border-left:4px solid var(--p)}
+.sc h3{font-size:1.1rem;color:var(--p);margin-bottom:1.2rem;display:flex;align-items:center;gap:.55rem;font-weight:800}
+.sn{background:var(--p);color:#fff;width:26px;height:26px;border-radius:50%;display:inline-flex;
+  align-items:center;justify-content:center;font-size:.75rem;font-weight:900;flex-shrink:0}
+.cl{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:.7rem}
+.cl li{background:#fff;border-radius:9px;padding:.7rem .95rem;display:flex;align-items:flex-start;
+  gap:.7rem;box-shadow:0 2px 8px rgba(0,0,0,.06);font-size:.875rem;line-height:1.45}
+.ci{width:22px;height:22px;background:var(--pl);color:#fff;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;font-size:.62rem;flex-shrink:0;margin-top:2px}
+.cl strong{color:var(--p)}
+.chips{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{background:var(--p);color:#fff;padding:.22rem .7rem;border-radius:999px;font-size:.72rem;font-weight:700}
+
+/* ── COMPARADOR ── */
+#comparador{background:var(--bg)}
+.cw{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-bottom:1.8rem}
+@media(max-width:680px){.cw{grid-template-columns:1fr}}
+.pc{border-radius:var(--r);padding:1.8rem;transition:transform .28s,box-shadow .28s;position:relative;overflow:hidden}
+.pc:hover{transform:translateY(-5px);box-shadow:var(--shl)}
+.pop{background:linear-gradient(135deg,#e3f1fc,#cde5f8);border:2px solid #88bde8}
+.imp{background:linear-gradient(135deg,#e4f6ec,#c6ecd6);border:2px solid #6bc98a}
+.pn{font-size:2.2rem;font-weight:900;margin-bottom:.18rem}
+.pop .pn{color:#1460a0} .imp .pn{color:#136b38}
+.pf{font-size:.76rem;color:var(--mu);margin-bottom:1.1rem}
+.pp{display:inline-block;padding:.18rem .6rem;border-radius:6px;font-family:monospace;
+  font-size:.82rem;font-weight:700;margin-bottom:1.1rem}
+.pop .pp{background:#1460a0;color:#fff} .imp .pp{background:#136b38;color:#fff}
+.pfl{list-style:none}
+.pfl li{padding:.38rem 0;font-size:.86rem;display:flex;align-items:center;gap:.5rem;
+  border-bottom:1px solid rgba(0,0,0,.07)}
+.pfl li:last-child{border:none}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.pop .dot{background:#1460a0} .imp .dot{background:#136b38}
+.vd{margin-top:1.2rem;padding:.7rem;border-radius:8px;font-size:.8rem;font-weight:700;text-align:center}
+.pop .vd{background:rgba(20,96,160,.1);color:#0e3d6a}
+.imp .vd{background:rgba(19,107,56,.1);color:#0b4224}
+.ctw{overflow-x:auto;border-radius:var(--r);box-shadow:var(--sh)}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:.85rem 1.1rem;text-align:left;font-size:.86rem;border-bottom:1px solid var(--bd)}
+th{background:var(--p);color:#fff;font-weight:700}
+th:first-child{border-radius:12px 0 0 0} th:last-child{border-radius:0 12px 0 0}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg)}
+td:first-child{font-weight:700;color:var(--p)}
+td.a{color:#1460a0;font-weight:700} td.b{color:#136b38;font-weight:700}
+
+/* ── PRACTICE CARDS ── */
+#practicas{background:#fff}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.4rem}
+.pcard{background:#fff;border-radius:var(--r);padding:1.65rem;box-shadow:var(--sh);
+  border-top:4px solid var(--p);transition:transform .24s,box-shadow .24s;position:relative}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--shl)}
+.cn{position:absolute;top:1.1rem;right:1.1rem;width:30px;height:30px;background:var(--ac);
+  color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:.82rem}
+.pcard h4{font-size:.97rem;font-weight:800;color:var(--p);margin-bottom:.28rem}
+.dur{font-size:.72rem;color:var(--ac);font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.65rem}
+.pcard p{font-size:.85rem;color:var(--mu);margin-bottom:.9rem;line-height:1.5}
+.tl{list-style:none}
+.tl li{font-size:.82rem;padding:.28rem 0 .28rem 1.1rem;position:relative;
+  border-bottom:1px dotted var(--bd)}
+.tl li:last-child{border:none}
+.tl li::before{content:'›';position:absolute;left:0;color:var(--ac);font-weight:700;font-size:1.05rem;top:.2rem}
+
+/* ── QUIZ ── */
+#quiz{background:linear-gradient(135deg,#08396e 0%,#1a7fd4 100%);color:#fff}
+#quiz .tag{background:rgba(255,255,255,.18)}
+#quiz .sh h2{color:#fff}
+#quiz .sh p{color:rgba(255,255,255,.78)}
+.qw{max-width:680px;margin:0 auto}
+.pbw{background:rgba(255,255,255,.18);border-radius:999px;height:7px;margin-bottom:.4rem}
+.pb{background:var(--ac);height:7px;border-radius:999px;transition:width .4s ease}
+.plb{text-align:right;font-size:.78rem;opacity:.7;margin-bottom:1.4rem}
+.qcard{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:2rem}
+.qnum{font-size:.75rem;opacity:.65;text-transform:uppercase;letter-spacing:1px;margin-bottom:.65rem}
+.qtxt{font-size:1.08rem;font-weight:700;margin-bottom:1.4rem;line-height:1.42}
+.opts{display:flex;flex-direction:column;gap:.65rem}
+.ob{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);color:#fff;
+  padding:.78rem 1.15rem;border-radius:10px;cursor:pointer;font-size:.9rem;text-align:left;
+  transition:all .2s;width:100%}
+.ob:hover:not(:disabled){background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5);transform:translateX(4px)}
+.ob.ok{background:rgba(30,180,80,.35);border-color:#4ade80}
+.ob.er{background:rgba(220,50,50,.35);border-color:#f87171}
+.ob:disabled{cursor:default}
+.fb{margin-top:1.1rem;padding:.8rem 1rem;border-radius:8px;font-size:.87rem;display:none;line-height:1.5}
+.fb.show{display:block}
+.fb.ok{background:rgba(30,180,80,.22);border-left:4px solid #4ade80}
+.fb.er{background:rgba(220,50,50,.22);border-left:4px solid #f87171}
+.nb{margin-top:1.1rem;background:var(--ac);color:#fff;border:none;padding:.8rem 2rem;
+  border-radius:10px;cursor:pointer;font-size:.92rem;font-weight:700;width:100%;
+  transition:all .2s;display:none}
+.nb.show{display:block}
+.nb:hover{background:var(--al);transform:translateY(-1px)}
+.qres{text-align:center;display:none}
+.qres.show{display:block;animation:fi .4s ease}
+.rc{width:116px;height:116px;border-radius:50%;
+  background:conic-gradient(var(--ac) calc(var(--p,0) * 1%),rgba(255,255,255,.18) 0%);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 1.4rem}
+.ri{width:88px;height:88px;background:linear-gradient(135deg,#08396e,#1a7fd4);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:900}
+.rt{font-size:1.45rem;font-weight:900;margin-bottom:.45rem}
+.rm{opacity:.82;margin-bottom:1.4rem;font-size:.95rem}
+.rb{background:#fff;color:var(--p);border:none;padding:.8rem 2rem;border-radius:10px;
+  cursor:pointer;font-size:.92rem;font-weight:800;transition:all .2s}
+.rb:hover{transform:translateY(-2px);box-shadow:0 4px 18px rgba(0,0,0,.2)}
+
+/* ── FOOTER ── */
+footer{background:#0b1e33;color:rgba(255,255,255,.65);text-align:center;padding:2.4rem 2rem;font-size:.83rem}
+footer strong{color:#fff}
+footer em{display:block;margin-top:.4rem;opacity:.4;font-size:.75rem;font-style:normal}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">SMR · <span>UD8</span></span>
+  <ul id="nl">
+    <li><a href="#sesiones">Sesiones</a></li>
+    <li><a href="#comparador">POP3 vs IMAP</a></li>
+    <li><a href="#practicas">Prácticas</a></li>
+    <li><a href="#quiz">Test</a></li>
+  </ul>
+  <button class="hbg" id="mb">&#9776;</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="badge">SMR · Sistemas Microinformáticos y Ofimática</div>
+  <h1>Unidad 8<br>Gestión de Correo y Agenda Electrónica</h1>
+  <p>Domina los protocolos, configura entornos profesionales y optimiza tu productividad digital con las herramientas más actuales del sector TIC.</p>
+  <div class="hero-stats">
+    <div class="stat"><b>6</b><small>Sesiones</small></div>
+    <div class="stat"><b>6h</b><small>Duración</small></div>
+    <div class="stat"><b>2024</b><small>Estándar</small></div>
+    <div class="stat"><b>5</b><small>Preguntas test</small></div>
+  </div>
+</section>
+
+<!-- SESIONES -->
+<section id="sesiones">
+<div class="wrap">
+  <div class="sh">
+    <span class="tag">Contenidos</span>
+    <h2>Resúmenes por Sesión</h2>
+    <p>Selecciona una sesión para ver sus conceptos clave de forma estructurada.</p>
+  </div>
+  <div class="tabs-nav">
+    <button class="tb on" onclick="showTab(1,this)">Sesión 1</button>
+    <button class="tb" onclick="showTab(2,this)">Sesión 2</button>
+    <button class="tb" onclick="showTab(3,this)">Sesión 3</button>
+    <button class="tb" onclick="showTab(4,this)">Sesión 4</button>
+    <button class="tb" onclick="showTab(5,this)">Sesión 5</button>
+    <button class="tb" onclick="showTab(6,this)">Sesión 6</button>
+  </div>
+
+  <!-- S1 -->
+  <div class="tc on" id="t1">
+    <div class="sc">
+      <h3><span class="sn">1</span>Arquitectura y Protocolos del Correo Electrónico</h3>
+      <ul class="cl">
+        <li><span class="ci">✉</span><div><strong>Agentes:</strong> MUA (cliente), MTA (transferencia), MDA (entrega) y MRA (acceso) — cuatro roles independientes en el ciclo de un mensaje.</div></li>
+        <li><span class="ci">P</span><div><strong>POP3 (110/995):</strong> descarga al dispositivo local y elimina del servidor. Sin sincronización. Para un único equipo.</div></li>
+        <li><span class="ci">I</span><div><strong>IMAP (143/993):</strong> mensajes en el servidor, sincronización en tiempo real. Estándar profesional recomendado en 2024.</div></li>
+        <li><span class="ci">X</span><div><strong>Exchange / M365:</strong> protocolo propietario; sincroniza correo, contactos, calendario y tareas. OAuth 2.0 obligatorio desde 2022.</div></li>
+        <li><span class="ci">W</span><div><strong>Webmail:</strong> acceso por navegador sin instalación. Sin configuración local. Dependiente de conexión a Internet.</div></li>
+        <li><span class="ci">S</span><div><strong>SMTP (25/587/465):</strong> protocolo de envío entre servidores y desde cliente a servidor. Puerto 587 con STARTTLS es el estándar actual.</div></li>
+        <li><span class="ci">🔒</span><div><strong>TLS 1.2/1.3:</strong> cifrado obligatorio en tránsito. SSL y TLS 1.0/1.1 están obsoletos y no deben usarse.</div></li>
+        <li><span class="ci">🔑</span><div><strong>OAuth 2.0:</strong> autenticación moderna sin exponer la contraseña al cliente. Reemplaza la autenticación básica en entornos corporativos.</div></li>
+      </ul>
+      <div class="chips">
+        <span class="chip">POP3</span><span class="chip">IMAP</span><span class="chip">SMTP</span>
+        <span class="chip">TLS 1.3</span><span class="chip">OAuth 2.0</span><span class="chip">Exchange</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2 -->
+  <div class="tc" id="t2">
+    <div class="sc">
+      <h3><span class="sn">2</span>El Entorno de Trabajo</h3>
+      <ul class="cl">
+        <li><span class="ci">⚙</span><div><strong>Autoconfiguración:</strong> Mozilla Autoconfig / Microsoft Autodiscover detectan los parámetros del servidor a partir de la dirección de correo.</div></li>
+        <li><span class="ci">📁</span><div><strong>Carpetas del sistema:</strong> Bandeja de entrada, Borradores, Enviados, Spam y Papelera — predefinidas en todos los clientes.</div></li>
+        <li><span class="ci">🗂</span><div><strong>Estructura personalizada:</strong> Proyectos/, Administrativo/, Formación/, Archivo AAAA/ — organización semántica del buzón.</div></li>
+        <li><span class="ci">👁</span><div><strong>Panel de lectura:</strong> posición derecha (pantallas anchas) o inferior (portátil). Desactivar en entornos públicos para preservar la privacidad.</div></li>
+        <li><span class="ci">👤</span><div><strong>Contactos:</strong> nombre, empresa, cargo, emails, teléfonos. Listas de distribución para grupos de destinatarios frecuentes.</div></li>
+        <li><span class="ci">📇</span><div><strong>vCard (.vcf):</strong> estándar RFC 6350 para intercambio de contactos. Compatible con todos los clientes, móviles y CRMs.</div></li>
+        <li><span class="ci">📊</span><div><strong>CSV:</strong> exportación/importación masiva de contactos. Requiere mapeo manual de columnas al importar en clientes distintos.</div></li>
+        <li><span class="ci">🏢</span><div><strong>LDAP:</strong> directorio corporativo en tiempo real. Permite buscar contactos de toda la organización sin copias locales.</div></li>
+      </ul>
+      <div class="chips">
+        <span class="chip">Thunderbird</span><span class="chip">Outlook</span>
+        <span class="chip">vCard</span><span class="chip">LDAP</span><span class="chip">Autoconfig</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="tc" id="t3">
+    <div class="sc">
+      <h3><span class="sn">3</span>Identidad Corporativa y Herramientas de Redacción</h3>
+      <ul class="cl">
+        <li><span class="ci">✍</span><div><strong>Firma profesional:</strong> nombre, cargo, empresa, teléfono, LinkedIn. Máx. 5-6 líneas. Obligatoria la cláusula de confidencialidad (RGPD/LOPD-GDD).</div></li>
+        <li><span class="ci">📋</span><div><strong>Plantillas:</strong> reutilización de mensajes frecuentes. .oft en Outlook, carpeta Plantillas en Thunderbird, Respuestas prediseñadas en Gmail.</div></li>
+        <li><span class="ci">📎</span><div><strong>Adjuntos:</strong> límite 25 MB. Ficheros mayores → enlace a cloud (OneDrive, Drive, Nextcloud). Preferir PDF sobre .docx por seguridad.</div></li>
+        <li><span class="ci">⚠</span><div><strong>Extensiones dobles:</strong> cuidado con factura.pdf.exe o documento.zip.js — la extensión visible puede ser falsa.</div></li>
+        <li><span class="ci">📬</span><div><strong>CC vs CCO (BCC):</strong> CC informa con destinatarios visibles entre sí; CCO protege la privacidad en listas masivas.</div></li>
+        <li><span class="ci">⏱</span><div><strong>Tiempo de respuesta:</strong> máx. 24-48 h en entorno profesional. Activar aviso de ausencia cuando no se pueda atender con normalidad.</div></li>
+        <li><span class="ci">🔡</span><div><strong>MAYÚSCULAS:</strong> equivalen culturalmente a gritar. Evitar en el cuerpo del mensaje; usar tono profesional adaptado al contexto.</div></li>
+        <li><span class="ci">🏷</span><div><strong>Nomenclatura adjuntos:</strong> nombres sin tildes ni espacios. Ejemplo correcto: Informe_Proyecto_Mayo2024.pdf</div></li>
+      </ul>
+      <div class="chips">
+        <span class="chip">Netiqueta</span><span class="chip">Firma</span><span class="chip">RGPD</span>
+        <span class="chip">Plantillas</span><span class="chip">CC / CCO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4 -->
+  <div class="tc" id="t4">
+    <div class="sc">
+      <h3><span class="sn">4</span>Productividad y Gestión de Correo</h3>
+      <ul class="cl">
+        <li><span class="ci">⚡</span><div><strong>Reglas / Filtros:</strong> Condición(es) → Acción(es). Se evalúan en orden al recibir el mensaje. Thunderbird: Herramientas &gt; Filtros de mensajes.</div></li>
+        <li><span class="ci">🏷</span><div><strong>Etiquetas / Categorías:</strong> metadatos visuales sin mover mensajes. Un mensaje puede tener múltiples etiquetas en Gmail.</div></li>
+        <li><span class="ci">🎨</span><div><strong>Sistema de colores:</strong> Rojo=Urgente, Naranja=Pendiente, Verde=Resuelto, Azul=Referencia, Gris=Informativo.</div></li>
+        <li><span class="ci">🔍</span><div><strong>Búsqueda avanzada:</strong> operadores from:, to:, subject:, has:attachment, larger:5M, before:/after:, is:unread, label:.</div></li>
+        <li><span class="ci">🛡</span><div><strong>SPF, DKIM, DMARC:</strong> estándares de autenticación del dominio remitente. Los servidores los verifican automáticamente al recibir.</div></li>
+        <li><span class="ci">🧠</span><div><strong>Filtros bayesianos:</strong> aprenden del comportamiento del usuario para mejorar la detección de spam progresivamente.</div></li>
+        <li><span class="ci">📦</span><div><strong>Archivado:</strong> AutoArchive → .pst (Outlook), botón Archivar (Gmail), exportación .mbox (Thunderbird). Política de retención legal.</div></li>
+        <li><span class="ci">❌</span><div><strong>Unsubscribe:</strong> solo en newsletters conocidas. Nunca en correos sospechosos: podría confirmar que la dirección está activa.</div></li>
+      </ul>
+      <div class="chips">
+        <span class="chip">Reglas</span><span class="chip">Filtros</span><span class="chip">SPF/DKIM/DMARC</span>
+        <span class="chip">Búsqueda avanzada</span><span class="chip">AutoArchive</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- S5 -->
+  <div class="tc" id="t5">
+    <div class="sc">
+      <h3><span class="sn">5</span>Gestión de la Agenda Electrónica (Calendario)</h3>
+      <ul class="cl">
+        <li><span class="ci">📅</span><div><strong>CalDAV (RFC 4791):</strong> protocolo estándar abierto para sincronización de calendarios sobre HTTP/HTTPS. Compatible con todos los clientes modernos.</div></li>
+        <li><span class="ci">📄</span><div><strong>iCalendar (.ics):</strong> formato RFC 5545 para importar/exportar eventos, tareas (VTODO) y alarmas entre plataformas.</div></li>
+        <li><span class="ci">📆</span><div><strong>Tipos de entrada:</strong> Cita (personal), Reunión (con convocatoria), Evento todo el día, Recordatorio independiente.</div></li>
+        <li><span class="ci">🔁</span><div><strong>Recurrencia:</strong> Diaria, Semanal (días específicos), Mensual (día N o «1.er lunes»), Anual. Fin por fecha o número de repeticiones.</div></li>
+        <li><span class="ci">🔔</span><div><strong>Recordatorios:</strong> popup, correo, push móvil. Cadenas de alertas: ej. 1 semana + 1 día + 30 minutos antes del evento.</div></li>
+        <li><span class="ci">✅</span><div><strong>Tareas (VTODO):</strong> fecha límite sin hora específica. Integración con Microsoft To Do, Google Tasks, Thunderbird Calendar.</div></li>
+        <li><span class="ci">👥</span><div><strong>Calendarios compartidos:</strong> niveles de permiso: solo disponibilidad / detalles limitados / detalles completos / editor.</div></li>
+        <li><span class="ci">🏢</span><div><strong>Reserva de recursos:</strong> salas y equipos como «buzones de recurso» en Exchange. Asistente de programación para detectar conflictos.</div></li>
+      </ul>
+      <div class="chips">
+        <span class="chip">CalDAV</span><span class="chip">iCalendar</span><span class="chip">VTODO</span>
+        <span class="chip">Recurrencia</span><span class="chip">Exchange</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- S6 -->
+  <div class="tc" id="t6">
+    <div class="sc">
+      <h3><span class="sn">6</span>Información y Sindicación de Contenidos</h3>
+      <ul class="cl">
+        <li><span class="ci">📰</span><div><strong>Usenet (1979):</strong> sistema distribuido de grupos de noticias. Precursor de foros, redes sociales y listas de correo. Protocolo NNTP (119/563).</div></li>
+        <li><span class="ci">🌐</span><div><strong>Jerarquía Usenet:</strong> comp.* (informática), sci.* (ciencias), es.* (español), alt.* (alternativos). Primeros registros del spam: abril 1994.</div></li>
+        <li><span class="ci">📡</span><div><strong>RSS 2.0:</strong> formato XML que publica resúmenes de contenido actualizados. Los lectores consultan periódicamente y agregan novedades.</div></li>
+        <li><span class="ci">⚛</span><div><strong>Atom (RFC 4287):</strong> alternativa técnicamente superior a RSS. Resuelve ambigüedades de la especificación RSS 2.0. Compatible con todos los lectores.</div></li>
+        <li><span class="ci">📖</span><div><strong>Lectores RSS:</strong> Thunderbird (nativo), Feedly (web), FreshRSS (autoalojable open source), Miniflux (privacidad), Nextcloud News.</div></li>
+        <li><span class="ci">💾</span><div><strong>OPML:</strong> formato XML para exportar e importar listas de suscripciones RSS entre lectores. Backup portable de la configuración.</div></li>
+        <li><span class="ci">🔭</span><div><strong>Fuentes clave:</strong> INCIBE-CERT, CCN-CERT, NVD (vulnerabilidades), LWN.net, Phoronix, MuyLinux.</div></li>
+        <li><span class="ci">✔</span><div><strong>RSS vs redes sociales:</strong> 100% de artículos publicados, sin filtros algorítmicos, sin publicidad. La herramienta más fiable para vigilancia tecnológica.</div></li>
+      </ul>
+      <div class="chips">
+        <span class="chip">RSS</span><span class="chip">Atom</span><span class="chip">NNTP</span>
+        <span class="chip">OPML</span><span class="chip">INCIBE-CERT</span><span class="chip">Feedly</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- COMPARADOR -->
+<section id="comparador">
+<div class="wrap">
+  <div class="sh">
+    <span class="tag">Concepto Crítico</span>
+    <h2>POP3 vs IMAP</h2>
+    <p>Comprende las diferencias clave para elegir el protocolo adecuado en cada situación profesional.</p>
+  </div>
+  <div class="cw">
+    <div class="pc pop">
+      <div class="pn">POP3</div>
+      <div class="pf">Post Office Protocol v3 · RFC 1939</div>
+      <div class="pp">Puerto 110 &nbsp;/&nbsp; 995 (TLS)</div>
+      <ul class="pfl">
+        <li><span class="dot"></span>Descarga mensajes al dispositivo local</li>
+        <li><span class="dot"></span>Elimina del servidor por defecto</li>
+        <li><span class="dot"></span>Sin sincronización entre dispositivos</li>
+        <li><span class="dot"></span>Acceso offline completo tras descargar</li>
+        <li><span class="dot"></span>Bajo consumo de almacenamiento en servidor</li>
+        <li><span class="dot"></span>Sin carpetas remotas</li>
+        <li><span class="dot"></span>Diseñado para un solo dispositivo</li>
+      </ul>
+      <div class="vd">👤 Usuario doméstico · Un único equipo</div>
+    </div>
+    <div class="pc imp">
+      <div class="pn">IMAP</div>
+      <div class="pf">Internet Message Access Protocol · RFC 9051</div>
+      <div class="pp">Puerto 143 &nbsp;/&nbsp; 993 (TLS)</div>
+      <ul class="pfl">
+        <li><span class="dot"></span>Mensajes almacenados en el servidor</li>
+        <li><span class="dot"></span>Sincronización en tiempo real</li>
+        <li><span class="dot"></span>Estado consistente en todos los dispositivos</li>
+        <li><span class="dot"></span>Acceso offline parcial (caché local)</li>
+        <li><span class="dot"></span>Mayor almacenamiento en servidor</li>
+        <li><span class="dot"></span>Carpetas y etiquetas remotas</li>
+        <li><span class="dot"></span>Multipantalla nativo (PC, móvil, tablet)</li>
+      </ul>
+      <div class="vd">🏢 Entorno profesional · Estándar 2024</div>
+    </div>
+  </div>
+  <div class="ctw">
+    <table>
+      <thead><tr><th>Característica</th><th>POP3</th><th>IMAP</th></tr></thead>
+      <tbody>
+        <tr><td>Almacenamiento</td><td class="a">Local (dispositivo)</td><td class="b">Servidor</td></tr>
+        <tr><td>Sincronización</td><td class="a">No</td><td class="b">Sí, en tiempo real</td></tr>
+        <tr><td>Múltiples dispositivos</td><td class="a">No recomendado</td><td class="b">Sí, nativo</td></tr>
+        <tr><td>Acceso sin conexión</td><td class="a">Completo</td><td class="b">Parcial (caché)</td></tr>
+        <tr><td>Carpetas remotas</td><td class="a">No</td><td class="b">Sí</td></tr>
+        <tr><td>Ancho de banda</td><td class="a">Bajo (descarga única)</td><td class="b">Moderado–alto</td></tr>
+        <tr><td>Puerto sin cifrar / TLS</td><td class="a">110 / 995</td><td class="b">143 / 993</td></tr>
+        <tr><td>Escenario idóneo</td><td class="a">Doméstico</td><td class="b">Profesional multipantalla</td></tr>
+        <tr><td>RFC de referencia</td><td class="a">RFC 1939</td><td class="b">RFC 9051 (2021)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- PRÁCTICAS -->
+<section id="practicas">
+<div class="wrap">
+  <div class="sh">
+    <span class="tag">Aplicación Práctica</span>
+    <h2>Zona de Prácticas</h2>
+    <p>Cada sesión incluye un reto de 15 minutos para consolidar los conocimientos adquiridos.</p>
+  </div>
+  <div class="cg">
+
+    <div class="pcard">
+      <span class="cn">1</span>
+      <h4>Identificación de Protocolos</h4>
+      <div class="dur">⏱ 15 min · Sesión 1</div>
+      <p>Localiza y documenta los parámetros de configuración IMAP y SMTP de un proveedor de correo real.</p>
+      <ul class="tl">
+        <li>Servidor IMAP: nombre, puerto y tipo de cifrado</li>
+        <li>Servidor SMTP: nombre, puerto y cifrado</li>
+        <li>¿Usa OAuth 2.0 o contraseña de aplicación?</li>
+        <li>Reflexión escrita: ¿por qué IMAP sobre POP3?</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <span class="cn">2</span>
+      <h4>Configuración del Entorno</h4>
+      <div class="dur">⏱ 15 min · Sesión 2</div>
+      <p>Configura Thunderbird con la cuenta de prueba y organiza la libreta de direcciones.</p>
+      <ul class="tl">
+        <li>Añadir cuenta IMAP con los parámetros de S1</li>
+        <li>Panel de lectura inferior + columna Tamaño</li>
+        <li>Crear carpetas: SMR/Prácticas/, SMR/Apuntes/</li>
+        <li>3 contactos ficticios + lista de distribución</li>
+        <li>Exportar libreta en .vcf y .csv</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <span class="cn">3</span>
+      <h4>Identidad Corporativa</h4>
+      <div class="dur">⏱ 15 min · Sesión 3</div>
+      <p>Crea una firma profesional, una plantilla reutilizable y redacta un email aplicando la netiqueta.</p>
+      <ul class="tl">
+        <li>Firma: nombre, cargo, teléfono, LinkedIn + aviso RGPD</li>
+        <li>Plantilla de convocatoria de reunión</li>
+        <li>Email con asunto descriptivo + CC y CCO correctos</li>
+        <li>Adjunto PDF &lt;1 MB con nomenclatura correcta</li>
+        <li>Identificar 5 infracciones en un email de ejemplo</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <span class="cn">4</span>
+      <h4>Sistema de Productividad</h4>
+      <div class="dur">⏱ 15 min · Sesión 4</div>
+      <p>Implementa reglas automáticas, etiquetas de color y búsqueda avanzada en el cliente de correo.</p>
+      <ul class="tl">
+        <li>Regla 1: asunto [SMR] → mover a SMR/Prácticas/</li>
+        <li>Regla 2: newsletter → marcar leído y archivar</li>
+        <li>Regla 3: «URGENTE» en asunto → categoría roja</li>
+        <li>Buscar mensajes con adjunto de los últimos 30 días</li>
+        <li>Exportar buzón en formato .mbox</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <span class="cn">5</span>
+      <h4>Agenda Colaborativa</h4>
+      <div class="dur">⏱ 15 min · Sesión 5</div>
+      <p>Configura un calendario con eventos, recurrencias y tareas, y expórtalo en formato estándar.</p>
+      <ul class="tl">
+        <li>Calendario «SMR – Formación» con color propio</li>
+        <li>Evento: Examen UD8 (todo el día) + recordatorio 2 días</li>
+        <li>Reunión recurrente: lunes 9:00-9:30, 8 semanas</li>
+        <li>Tarea: «Entregar práctica UD7» — alta prioridad</li>
+        <li>Exportar .ics y verificar VEVENT / VTODO en editor</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <span class="cn">6</span>
+      <h4>Vigilancia Tecnológica RSS</h4>
+      <div class="dur">⏱ 15 min · Sesión 6</div>
+      <p>Configura un sistema de vigilancia tecnológica personal mediante feeds RSS en Thunderbird.</p>
+      <ul class="tl">
+        <li>Cuenta de Noticias y Blogs en Thunderbird</li>
+        <li>Feed INCIBE-CERT (seguridad nacional)</li>
+        <li>Feed técnico de elección propia</li>
+        <li>Carpetas: Seguridad/, Sistemas/, Novedades/</li>
+        <li>Exportar suscripciones como mis_feeds.opml</li>
+        <li>Reflexión: RSS vs redes sociales para el técnico</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+<div class="wrap">
+  <div class="sh">
+    <span class="tag">Autoevaluación</span>
+    <h2>Test de Conocimientos</h2>
+    <p>5 preguntas para comprobar lo aprendido. ¡Sin trampas!</p>
+  </div>
+  <div class="qw">
+    <div id="qgame">
+      <div class="pbw"><div class="pb" id="pb"></div></div>
+      <div class="plb" id="plb">Pregunta 1 de 5</div>
+      <div class="qcard">
+        <div class="qnum" id="qn"></div>
+        <div class="qtxt" id="qt"></div>
+        <div class="opts" id="qo"></div>
+        <div class="fb" id="qf"></div>
+        <button class="nb" id="nb" onclick="nextQ()"></button>
+      </div>
+    </div>
+    <div class="qres" id="qres">
+      <div class="rc" id="rc"><div class="ri" id="rs"></div></div>
+      <div class="rt" id="rtitle"></div>
+      <div class="rm" id="rmsg"></div>
+      <button class="rb" onclick="restart()">🔄 Repetir el test</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>UD8 · Gestión de Correo y Agenda Electrónica</strong><br>
+  Módulo SMR — Sistemas Microinformáticos y Ofimática · Estándares 2024
+  <em>Recurso educativo de apoyo al estudio</em>
+</footer>
+
+<script>
+// ── TABS ──
+function showTab(n, btn) {
+  document.querySelectorAll('.tc').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b => b.classList.remove('on'));
+  document.getElementById('t' + n).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ── HAMBURGER ──
+document.getElementById('mb').onclick = () =>
+  document.getElementById('nl').classList.toggle('open');
+document.querySelectorAll('#nl a').forEach(a =>
+  a.onclick = () => document.getElementById('nl').classList.remove('open'));
+
+// ── QUIZ ──
+const Qs = [
+  {
+    q: '¿Qué protocolo mantiene los mensajes en el servidor y sincroniza el estado entre múltiples dispositivos en tiempo real?',
+    opts: ['POP3', 'IMAP', 'SMTP', 'FTP'],
+    ok: 1,
+    fb: 'IMAP almacena los mensajes en el servidor y replica el estado —leído, movido, borrado— en todos los dispositivos. Es el estándar recomendado en entornos profesionales 2024.'
+  },
+  {
+    q: '¿Qué puerto utiliza IMAP cuando la conexión está cifrada con TLS de forma implícita (SSL implícito)?',
+    opts: ['143', '110', '993', '465'],
+    ok: 2,
+    fb: 'El puerto 993 es el estándar para IMAP con TLS implícito. El puerto 143 es IMAP sin cifrar o con STARTTLS. Nunca usar conexiones sin cifrar en entornos profesionales.'
+  },
+  {
+    q: '¿Qué protocolo estándar abierto (RFC 4791) se utiliza para sincronizar calendarios entre cliente y servidor?',
+    opts: ['SMTP', 'iCalendar (.ics)', 'CalDAV', 'ActiveSync'],
+    ok: 2,
+    fb: 'CalDAV (RFC 4791) es el protocolo estándar para sincronización de calendarios sobre HTTP/HTTPS. Compatible con Thunderbird, Google Calendar, Nextcloud y la mayoría de clientes modernos.'
+  },
+  {
+    q: '¿Cuál es el formato de archivo estándar (RFC 6350) utilizado para intercambiar datos de contacto entre aplicaciones y dispositivos?',
+    opts: ['.csv', '.ics', '.vcf (vCard)', '.opml'],
+    ok: 2,
+    fb: 'vCard (.vcf, RFC 6350) es el estándar universal para intercambio de contactos. Compatible con todos los clientes de correo, agendas móviles y CRMs modernos.'
+  },
+  {
+    q: '¿Qué significa el acrónimo RSS en el contexto de la sindicación de contenidos web?',
+    opts: ['Remote Server Synchronization', 'Really Simple Syndication', 'Rich Site Subscription', 'Resource Sharing System'],
+    ok: 1,
+    fb: 'RSS significa "Really Simple Syndication". Es un formato XML que permite a los sitios publicar actualizaciones para que los lectores de feeds las agreguen automáticamente, sin visitar cada web.'
+  }
+];
+
+let cur = 0, score = 0, done = false;
+
+function loadQ() {
+  const q = Qs[cur];
+  document.getElementById('qn').textContent = 'PREGUNTA ' + (cur + 1);
+  document.getElementById('qt').textContent = q.q;
+  document.getElementById('pb').style.width = (cur / Qs.length * 100) + '%';
+  document.getElementById('plb').textContent = 'Pregunta ' + (cur + 1) + ' de ' + Qs.length;
+  const qo = document.getElementById('qo');
+  qo.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'ob'; b.textContent = opt;
+    b.onclick = () => pick(i);
+    qo.appendChild(b);
+  });
+  const fb = document.getElementById('qf');
+  fb.className = 'fb'; fb.textContent = '';
+  const nb = document.getElementById('nb');
+  nb.className = 'nb'; nb.textContent = '';
+  done = false;
+}
+
+function pick(i) {
+  if (done) return;
+  done = true;
+  const q = Qs[cur];
+  document.querySelectorAll('.ob').forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.ok) b.classList.add('ok');
+    else if (j === i && i !== q.ok) b.classList.add('er');
+  });
+  const fb = document.getElementById('qf');
+  const correct = i === q.ok;
+  if (correct) score++;
+  fb.textContent = (correct ? '✓ Correcto. ' : '✗ Incorrecto. ') + q.fb;
+  fb.className = 'fb show ' + (correct ? 'ok' : 'er');
+  const nb = document.getElementById('nb');
+  nb.className = 'nb show';
+  nb.textContent = cur < Qs.length - 1 ? 'Siguiente pregunta →' : 'Ver resultados';
+}
+
+function nextQ() {
+  cur++;
+  if (cur < Qs.length) { loadQ(); return; }
+  document.getElementById('qgame').style.display = 'none';
+  const res = document.getElementById('qres');
+  res.classList.add('show');
+  const pct = score / Qs.length * 100;
+  document.getElementById('rc').style.setProperty('--p', pct);
+  document.getElementById('rs').textContent = score + '/' + Qs.length;
+  const titles = ['Sigue practicando 📚', 'Sigue practicando 📚', 'Sigue practicando 📚', '¡Muy bien! 👍', '¡Muy bien! 👍', '¡Perfecto! 🏆'];
+  const msgs = [
+    'Repasa los resúmenes de sesión. ¡Tú puedes!',
+    'Repasa los conceptos de las preguntas falladas.',
+    'Vas por buen camino. Repasa las sesiones correspondientes.',
+    'Buen nivel. Revisa los conceptos de las preguntas falladas.',
+    'Casi perfecto. Un último repaso y lo tienes.',
+    'Dominas los contenidos de la UD8. ¡Excelente trabajo!'
+  ];
+  document.getElementById('rtitle').textContent = titles[score];
+  document.getElementById('rmsg').textContent = msgs[score];
+}
+
+function restart() {
+  cur = 0; score = 0; done = false;
+  document.getElementById('qres').classList.remove('show');
+  document.getElementById('qgame').style.display = 'block';
+  loadQ();
+}
+
+loadQ();
+</script>
+</body>
+</html>

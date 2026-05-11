@@ -1,0 +1,937 @@
+% ==============================================================
+%  UNIDAD DIDÁCTICA 8: Gestión de Correo y Agenda Electrónica
+%  Módulo: Sistemas Microinformáticos y Ofimática (SMR)
+%  Estándares: 2024 — Compilar con pdfLaTeX o XeLaTeX
+% ==============================================================
+
+\documentclass[12pt, a4paper]{article}
+
+% --- Codificación e idioma ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Márgenes ---
+\usepackage[
+    top=2.5cm,
+    bottom=2.5cm,
+    left=3.0cm,
+    right=2.5cm,
+    headheight=15pt
+]{geometry}
+
+% --- Color e hipervínculos ---
+\usepackage{xcolor}
+\definecolor{azulprimario}{RGB}{0,70,127}
+\definecolor{azulsecundario}{RGB}{0,120,200}
+\definecolor{grisclaro}{RGB}{245,245,245}
+\definecolor{naranjapractica}{RGB}{200,90,0}
+\definecolor{verdestatus}{RGB}{34,139,34}
+\definecolor{rojocategoria}{RGB}{180,30,30}
+
+\usepackage[
+    colorlinks=true,
+    linkcolor=azulprimario,
+    urlcolor=azulsecundario,
+    citecolor=azulsecundario,
+    pdftitle={UD8 - Gestión de Correo y Agenda},
+    pdfauthor={SMR - Sistemas Microinformáticos y Ofimática},
+    pdfsubject={Unidad Didáctica 8}
+]{hyperref}
+
+% --- Tablas ---
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+% --- Encabezados y pies ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{SMR — Sistemas Microinformáticos y Ofimática}}
+\fancyhead[R]{\small\textit{UD 8: Gestión de Correo y Agenda}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+
+% --- Formato de títulos ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{azulprimario}}
+  {\thesection}{1em}{}
+  [\color{azulprimario}\rule{\linewidth}{1pt}\vspace{2pt}]
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{azulsecundario}}
+  {\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{azulprimario!70!black}}
+  {\thesubsubsection}{1em}{}
+
+% --- Cuadros de práctica y notas (tcolorbox) ---
+\usepackage[breakable, skins]{tcolorbox}
+
+\newtcolorbox{practica}[1][]{
+  enhanced, breakable,
+  colback=naranjapractica!8,
+  colframe=naranjapractica,
+  coltitle=white,
+  fonttitle=\bfseries\large,
+  title={$\triangleright$\quad Práctica de Consolidación — 15 minutos},
+  arc=4pt, boxrule=1.5pt,
+  top=6pt, bottom=6pt,
+  #1
+}
+
+\newtcolorbox{notainfo}[1][Nota importante]{
+  enhanced,
+  colback=azulsecundario!8,
+  colframe=azulsecundario,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title={#1},
+  arc=3pt, boxrule=1pt,
+  top=5pt, bottom=5pt
+}
+
+% --- Listas ---
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=*, topsep=3pt, itemsep=2pt}
+\setlist[enumerate]{leftmargin=*, topsep=3pt, itemsep=2pt}
+
+% --- Código verbatim ---
+\usepackage{fancyvrb}
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{grisclaro},
+  frame=single, framerule=0.4pt,
+  breaklines=true
+}
+
+% --- Otros ---
+\usepackage{graphicx}
+\usepackage{parskip}
+
+% ==============================================================
+\begin{document}
+% ==============================================================
+
+% ---- PORTADA ----
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{1.5cm}
+
+  {\color{azulprimario}\rule{\linewidth}{3pt}}\\[0.6cm]
+  {\fontsize{28}{34}\selectfont\bfseries\color{azulprimario}
+    Unidad Didáctica 8}\\[0.4cm]
+  {\fontsize{18}{24}\selectfont\bfseries\color{azulsecundario}
+    Gestión de Correo y Agenda Electrónica}\\[0.3cm]
+  {\color{azulprimario}\rule{\linewidth}{3pt}}\\[1.8cm]
+
+  \begin{tabular}{@{}ll}
+    \textbf{Módulo:}        & Sistemas Microinformáticos y Ofimática (SMR) \\[0.4cm]
+    \textbf{Ciclo:}         & Técnico en Sistemas Microinformáticos y Redes \\[0.4cm]
+    \textbf{Nivel:}         & Técnico-profesional \\[0.4cm]
+    \textbf{Duración:}      & 6 sesiones $\times$ 1 hora $=$ 6 horas lectivas \\[0.4cm]
+    \textbf{Actualización:} & Estándares y herramientas vigentes a 2024 \\
+  \end{tabular}
+
+  \vspace{1.8cm}
+
+  \begin{tcolorbox}[
+    enhanced, colback=azulprimario!5, colframe=azulprimario,
+    title={\bfseries Objetivos de la Unidad Didáctica}, coltitle=white,
+    arc=4pt, boxrule=1.2pt, width=0.9\linewidth
+  ]
+  \begin{itemize}
+    \item Comprender la arquitectura del correo electrónico y sus protocolos.
+    \item Configurar y personalizar clientes de correo para entornos profesionales.
+    \item Aplicar criterios de identidad corporativa, seguridad y netiqueta.
+    \item Implementar sistemas de productividad: reglas, filtros y búsqueda avanzada.
+    \item Gestionar agendas electrónicas de forma colaborativa y eficiente.
+    \item Utilizar herramientas de sindicación RSS para la vigilancia tecnológica.
+  \end{itemize}
+  \end{tcolorbox}
+
+  \vfill
+  {\small\color{gray} Documento generado con \LaTeX{} — Uso docente}
+\end{titlepage}
+
+% ---- ÍNDICE ----
+\tableofcontents
+\newpage
+
+% ==============================================================
+%  SESIÓN 1
+% ==============================================================
+\section{Sesión 1: Arquitectura y Protocolos del Correo Electrónico}
+
+El correo electrónico (e-\textit{mail}) es la herramienta de comunicación asíncrona más extendida en entornos profesionales. Para configurarlo y administrarlo con criterio, es imprescindible entender su arquitectura: qué agentes intervienen en la entrega de un mensaje y qué protocolos regulan cada paso del proceso.
+
+\subsection{Agentes del Sistema de Correo}
+
+La transmisión de un correo electrónico implica varios componentes independientes:
+
+\begin{itemize}
+  \item \textbf{MUA} (\textit{Mail User Agent}): el cliente de correo del usuario (Thunderbird, Outlook, Gmail web). Redacta, envía y recibe mensajes.
+  \item \textbf{MTA} (\textit{Mail Transfer Agent}): servidor que encamina el mensaje entre dominios mediante SMTP (Postfix, Exchange, Sendmail).
+  \item \textbf{MDA} (\textit{Mail Delivery Agent}): entrega el mensaje en el buzón final del destinatario dentro del servidor.
+  \item \textbf{MRA} (\textit{Mail Retrieval Agent}): proporciona acceso al buzón al cliente mediante POP3 o IMAP (Dovecot, Courier).
+\end{itemize}
+
+\subsection{Tipos de Cuentas de Correo}
+
+\subsubsection*{POP3 — Post Office Protocol, versión 3}
+
+POP3 descarga los mensajes del servidor al dispositivo local y, por defecto, los elimina del servidor una vez descargados.
+
+\begin{itemize}
+  \item Idóneo cuando se accede desde \textbf{un único dispositivo}.
+  \item Permite acceso \textit{offline} completo una vez descargado el correo.
+  \item Bajo consumo de almacenamiento en el servidor.
+  \item \textbf{Limitación crítica}: los cambios (leído, movido, borrado) no se sincronizan entre dispositivos.
+\end{itemize}
+
+\subsubsection*{IMAP — Internet Message Access Protocol}
+
+IMAP mantiene los mensajes en el servidor y sincroniza el estado en tiempo real entre todos los dispositivos.
+
+\begin{itemize}
+  \item \textbf{Estándar recomendado} en entornos profesionales (2024).
+  \item Las carpetas, etiquetas y el estado leído/no leído se replican en el servidor.
+  \item Permite acceso desde ordenador, teléfono y webmail con estado idéntico.
+  \item Requiere mayor almacenamiento en el servidor y conectividad activa.
+\end{itemize}
+
+\subsubsection*{Exchange / Microsoft 365 — ActiveSync / MAPI}
+
+Protocolo propietario de Microsoft presente en Exchange Server y Microsoft 365:
+
+\begin{itemize}
+  \item Sincronización unificada de correo, contactos, calendario y tareas.
+  \item Soporte nativo en Outlook; clientes de terceros acceden vía EWS (\textit{Exchange Web Services}) o IMAP/SMTP para correo.
+  \item Funcionalidades corporativas avanzadas: salas de reuniones, delegación, listas globales de direcciones (GAL), políticas de retención y seguridad.
+  \item Autenticación moderna mediante \textbf{OAuth 2.0} (reemplaza a la autenticación básica desde 2022).
+\end{itemize}
+
+\subsubsection*{Webmail}
+
+Acceso al correo a través del navegador web sin instalación de cliente local:
+
+\begin{itemize}
+  \item Soluciones más extendidas: Gmail, Outlook Web App (OWA), Roundcube, SOGo.
+  \item No requiere configuración en el dispositivo; interfaz actualizada automáticamente.
+  \item Dependencia total de la conectividad a Internet.
+  \item Adecuado para acceso ocasional o desde dispositivos compartidos.
+\end{itemize}
+
+\subsection{Puertos Estándar y Seguridad SSL/TLS}
+
+Todas las comunicaciones de correo deben cifrarse. El cifrado en tránsito se implementa mediante \textbf{TLS 1.2} o \textbf{TLS 1.3} (estándares vigentes en 2024). SSL y TLS 1.0/1.1 están obsoletos y no deben usarse.
+
+\begin{table}[ht]
+\centering
+\caption{Puertos de los protocolos de correo (sin cifrado y con TLS)}
+\label{tab:puertos}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{>{\bfseries}lccl}
+\toprule
+\textbf{Protocolo} & \textbf{Puerto estándar} & \textbf{Puerto TLS} & \textbf{Método de cifrado} \\
+\midrule
+POP3 (entrada)   & 110  & 995 & SSL implícito / STARTTLS \\
+IMAP (entrada)   & 143  & 993 & SSL implícito / STARTTLS \\
+SMTP (salida)    & 25 / 587 & 465 & STARTTLS (587) / SSL implícito (465) \\
+Exchange/HTTPS   & 443  & 443 & TLS obligatorio \\
+NNTP (noticias)  & 119  & 563 & STARTTLS / SSL implícito \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+
+\begin{table}[ht]
+\centering
+\caption{Comparativa técnica: POP3 frente a IMAP}
+\label{tab:pop3vsimap}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{>{\bfseries}lXX}
+\toprule
+\textbf{Característica}     & \textbf{POP3}                      & \textbf{IMAP} \\
+\midrule
+Almacenamiento de mensajes  & Local (dispositivo del usuario)    & Servidor de correo \\
+Sincronización              & No                                 & Sí, en tiempo real \\
+Múltiples dispositivos      & No recomendado                     & Sí, nativo \\
+Acceso sin conexión         & Completo (tras la descarga)        & Parcial (caché local) \\
+Gestión de carpetas remotas & No                                 & Sí \\
+Uso de ancho de banda       & Bajo (descarga única)              & Moderado–alto \\
+Impacto en el servidor      & Bajo almacenamiento                & Mayor almacenamiento \\
+Escenario idóneo            & Acceso desde un solo equipo        & Trabajo multipantalla profesional \\
+RFC de referencia           & RFC 1939                           & RFC 9051 (IMAP4rev2, 2021) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Servidores de Entrada y Salida}
+
+Al configurar cualquier cliente de correo se distinguen dos tipos de servidor:
+
+\begin{itemize}
+  \item \textbf{Servidor de entrada} (MRA/MDA): recibe los mensajes del buzón. Usa IMAP o POP3.\\
+    Ejemplo: \texttt{imap.empresa.com:993} (TLS implícito)
+  \item \textbf{Servidor de salida} (MTA/SMTP): gestiona el envío de mensajes al exterior.\\
+    Ejemplo: \texttt{smtp.empresa.com:587} con STARTTLS y autenticación.
+  \item \textbf{Autenticación}: ambos servidores requieren credenciales. En entornos modernos, se utiliza \textbf{OAuth 2.0} para evitar que la contraseña quede expuesta en el cliente.
+\end{itemize}
+
+\begin{notainfo}[Seguridad en la configuración (2024)]
+Exigir siempre TLS en la conexión con los servidores de correo. Habilitar la autenticación en dos factores (2FA/MFA) en todas las cuentas corporativas. No utilizar nunca contraseñas en texto plano ni puertos sin cifrar (110, 143, 25 sin STARTTLS). En Microsoft 365, la autenticación básica está deshabilitada por defecto desde octubre de 2022.
+\end{notainfo}
+
+\begin{practica}
+\textbf{Objetivo:} Identificar y documentar los parámetros de configuración de una cuenta de correo real.
+
+\begin{enumerate}
+  \item Buscar en la documentación de un proveedor de correo (Gmail, Outlook.com o el proporcionado por el docente) los parámetros de configuración IMAP y SMTP.
+  \item Completar una ficha con los siguientes campos:
+    \begin{itemize}
+      \item Dirección de correo electrónico de prueba
+      \item Servidor IMAP: nombre, puerto y tipo de cifrado
+      \item Servidor SMTP: nombre, puerto y tipo de cifrado
+      \item ¿Requiere autenticación el servidor de salida?
+      \item ¿Se usa OAuth 2.0 o contraseña de aplicación?
+    \end{itemize}
+  \item Reflexión escrita (5 líneas): ¿por qué se recomienda IMAP frente a POP3 en un entorno de trabajo con ordenador, portátil y teléfono móvil?
+\end{enumerate}
+\end{practica}
+
+% ==============================================================
+%  SESIÓN 2
+% ==============================================================
+\section{Sesión 2: El Entorno de Trabajo}
+
+Dominar el entorno del cliente de correo es la base de la eficiencia diaria. En esta sesión se trabaja con \textbf{Mozilla Thunderbird} (cliente libre y multiplataforma) y \textbf{Microsoft Outlook} como referente corporativo, aunque los conceptos son extrapolables a cualquier cliente moderno.
+
+\subsection{Configuración Inicial de una Cuenta de Correo}
+
+Los clientes actuales implementan \textbf{autoconfiguración} (protocolo Mozilla Autoconfig / Microsoft Autodiscover), que detecta los parámetros del servidor a partir de la dirección de correo. Cuando la autoconfiguración no está disponible, deben introducirse manualmente:
+
+\begin{itemize}
+  \item \textbf{Nombre para mostrar}: nombre que verán los destinatarios en el campo «De:».
+  \item \textbf{Dirección de correo electrónico}: identificador único de la cuenta.
+  \item \textbf{Contraseña} o token OAuth 2.0 (entornos corporativos modernos).
+  \item \textbf{Servidor de entrada}: protocolo (IMAP), nombre del servidor y puerto.
+  \item \textbf{Servidor de salida}: nombre del servidor SMTP, puerto y método de autenticación.
+\end{itemize}
+
+\textbf{Acceso al asistente de configuración:}
+\begin{itemize}
+  \item Thunderbird: \texttt{Herramientas > Configuración de cuentas > Añadir cuenta de correo}
+  \item Outlook: \texttt{Archivo > Información > Agregar cuenta}
+\end{itemize}
+
+\subsection{Personalización de la Interfaz}
+
+Un entorno bien configurado reduce la fatiga cognitiva y aumenta la productividad:
+
+\begin{itemize}
+  \item \textbf{Panel de lectura}: posición derecha (pantallas anchas) o inferior (portátiles); desactivarlo para mayor privacidad en entornos públicos.
+  \item \textbf{Columnas de la lista de mensajes}: De, Asunto, Fecha, Tamaño, Estado de adjunto; ordenar por fecha descendente por defecto.
+  \item \textbf{Densidad de la interfaz}: compacta (máxima información visible), normal o espaciada.
+  \item \textbf{Vista unificada}: bandeja de entrada que agrega varias cuentas en un único panel, útil cuando se gestionan dos o más cuentas simultáneamente.
+  \item \textbf{Modo oscuro}: disponible en los clientes modernos para reducir la fatiga visual en sesiones largas.
+  \item \textbf{Atajos de teclado}: invertir tiempo inicial en aprenderlos multiplica la velocidad de procesado de correo (en Thunderbird: \texttt{?} muestra la referencia de atajos).
+\end{itemize}
+
+\subsection{Estructura de Carpetas}
+
+Una organización de carpetas coherente es esencial para localizar información y gestionar el flujo de trabajo.
+
+\textbf{Carpetas predeterminadas del sistema:}
+\begin{itemize}
+  \item \texttt{Bandeja de entrada (Inbox)}: mensajes recibidos no procesados.
+  \item \texttt{Borradores}: mensajes en redacción guardados sin enviar.
+  \item \texttt{Enviados}: copia automática de los mensajes salientes.
+  \item \texttt{Spam / Correo no deseado}: mensajes detectados automáticamente como no solicitados.
+  \item \texttt{Papelera}: mensajes eliminados pendientes de borrado definitivo.
+\end{itemize}
+
+\textbf{Estructura de carpetas personalizadas recomendada:}
+\begin{itemize}
+  \item \texttt{Proyectos/} $\to$ subcarpetas por proyecto o cliente activo
+  \item \texttt{Administrativo/} $\to$ facturas, contratos, documentación legal
+  \item \texttt{Formación/} $\to$ cursos, certificaciones, boletines técnicos
+  \item \texttt{Archivo AAAA/} $\to$ correo histórico organizado por año
+  \item \texttt{En espera/} $\to$ mensajes enviados que requieren respuesta del destinatario
+\end{itemize}
+
+\subsection{Libreta de Direcciones: Gestión de Contactos}
+
+La libreta de direcciones centraliza los datos de los contactos y agiliza la escritura de direcciones mediante el autocompletado.
+
+\subsubsection*{Datos estándar de un contacto}
+\begin{itemize}
+  \item Nombre, apellidos, empresa y cargo / puesto
+  \item Dirección(es) de correo (personal, profesional)
+  \item Teléfonos (móvil, fijo, extensión)
+  \item Dirección postal y notas adicionales
+  \item Foto de perfil y URL de redes profesionales
+\end{itemize}
+
+\subsubsection*{Listas de distribución (grupos)}
+
+Permiten enviar mensajes a múltiples destinatarios mediante un único alias de grupo. Especialmente útiles para comunicaciones de departamento, equipo de proyecto o clases de alumnos.
+
+\subsubsection*{Importación y exportación de contactos}
+
+\begin{itemize}
+  \item \textbf{vCard (.vcf)}: estándar abierto (RFC 6350) para el intercambio de contactos individuales o en bloque; soportado por todos los clientes de correo, agendas móviles y CRM.
+  \item \textbf{CSV}: ideal para importación y exportación masiva desde hojas de cálculo; requiere mapeo manual de columnas.
+  \item \textbf{LDAP} (\textit{Lightweight Directory Access Protocol}): protocolo de directorio corporativo; permite consultar la libreta de direcciones de toda la organización en tiempo real sin copias locales.
+\end{itemize}
+
+Procedimiento de importación en Thunderbird: \texttt{Herramientas > Importar / Exportar > Importar contactos (vCard o CSV)}.
+
+\begin{practica}
+\textbf{Objetivo:} Configurar un cliente de correo operativo y organizar la libreta de direcciones.
+
+\begin{enumerate}
+  \item Añadir la cuenta de correo de prueba en Thunderbird usando los parámetros de la Sesión 1. Verificar que los mensajes de la bandeja de entrada se sincronizan correctamente (IMAP).
+  \item Personalizar la interfaz: activar el panel de lectura en la parte inferior y agregar la columna «Tamaño» en la lista de mensajes.
+  \item Crear la siguiente estructura de carpetas en el servidor (IMAP):
+    \begin{itemize}
+      \item \texttt{Módulo SMR/}
+      \item \texttt{Módulo SMR/Prácticas/}
+      \item \texttt{Módulo SMR/Apuntes/}
+      \item \texttt{Módulo SMR/Exámenes/}
+    \end{itemize}
+  \item Crear tres contactos ficticios con nombre completo, empresa, cargo y dos direcciones de correo cada uno.
+  \item Agrupar los tres contactos en una lista de distribución llamada «Equipo SMR».
+  \item Exportar la libreta de direcciones en formato vCard (.vcf) y CSV. Abrir ambos ficheros con el Bloc de notas y verificar que los datos son correctos.
+\end{enumerate}
+\end{practica}
+
+% ==============================================================
+%  SESIÓN 3
+% ==============================================================
+\section{Sesión 3: Identidad Corporativa y Herramientas de Redacción}
+
+Las comunicaciones electrónicas son el escaparate digital del profesional. Una firma bien diseñada, mensajes correctamente redactados y el cumplimiento de la netiqueta proyectan una imagen de rigor y competencia. En esta sesión se integran las herramientas que garantizan coherencia y eficiencia en la redacción.
+
+\subsection{Creación de Firmas Profesionales}
+
+La firma de correo es la tarjeta de visita digital. Debe ser informativa, visualmente coherente con la imagen corporativa y concisa.
+
+\subsubsection*{Elementos de una firma profesional}
+\begin{itemize}
+  \item \textbf{Datos personales}: nombre completo y cargo / puesto
+  \item \textbf{Datos corporativos}: nombre y logotipo de la empresa (imagen embebida en Base64 o como adjunto \textit{inline})
+  \item \textbf{Datos de contacto}: teléfono directo, extensión, dirección postal
+  \item \textbf{Canales digitales}: perfil de LinkedIn, web corporativa
+  \item \textbf{Aviso legal}: cláusula de confidencialidad (obligatoria en muchas organizaciones en cumplimiento del RGPD y la LOPD-GDD)
+\end{itemize}
+
+\subsubsection*{Buenas prácticas en el diseño de firmas}
+\begin{itemize}
+  \item Longitud máxima recomendada: 5-6 líneas de texto.
+  \item No incluir imágenes de gran tamaño: incrementan el peso del mensaje y pueden bloquearse en algunos clientes.
+  \item Evitar fondos, animaciones o efectos que dificultan la lectura y la impresión.
+  \item Verificar que la firma es legible tanto en HTML como en texto plano (algunos clientes de correo no renderizan HTML).
+  \item Mantener coherencia con la identidad gráfica corporativa: misma tipografía y paleta de colores que la página web.
+\end{itemize}
+
+\textbf{Configuración en clientes principales:}
+\begin{itemize}
+  \item Thunderbird: \texttt{Herramientas > Configuración de cuentas > Redacción y direcciones}
+  \item Outlook: \texttt{Archivo > Opciones > Correo > Firmas...}
+  \item Gmail: \texttt{Configuración > Ver todos los ajustes > General > Firma}
+\end{itemize}
+
+\subsection{Plantillas de Correo (\textit{Templates})}
+
+Las plantillas permiten reutilizar estructuras de mensaje para respuestas o comunicaciones recurrentes, garantizando uniformidad y ahorrando tiempo de redacción.
+
+\textbf{Casos de uso habituales:}
+\begin{itemize}
+  \item Respuestas a consultas frecuentes (FAQ)
+  \item Convocatorias de reunión estandarizadas
+  \item Notificaciones de incidencias o resolución de tickets
+  \item Comunicaciones de bienvenida a nuevos clientes o usuarios
+  \item Informes de estado periódicos (semanal, mensual)
+\end{itemize}
+
+\textbf{Gestión de plantillas por cliente:}
+\begin{itemize}
+  \item \textbf{Thunderbird}: guardar el mensaje como plantilla con \texttt{Archivo > Guardar como > Plantilla}; recuperar desde la carpeta \texttt{Plantillas} del árbol de carpetas.
+  \item \textbf{Outlook}: guardar el mensaje como fichero \texttt{.oft} (\textit{Outlook Form Template}); acceder vía \texttt{Nuevo elemento > Más elementos > Elegir formulario}.
+  \item \textbf{Gmail}: activar \textit{Respuestas prediseñadas (Plantillas)} en \texttt{Configuración > Avanzado}; guardar desde el menú de los tres puntos en la ventana de redacción.
+\end{itemize}
+
+\subsection{Gestión de Ficheros Adjuntos}
+
+Los adjuntos son la principal vía de entrada de \textit{malware} por correo electrónico y una causa frecuente de problemas de capacidad.
+
+\textbf{Buenas prácticas:}
+\begin{itemize}
+  \item \textbf{Tamaño máximo}: la mayoría de servidores limita los adjuntos a 25 MB. Para ficheros mayores, utilizar enlaces a almacenamiento en la nube (OneDrive, Google Drive, Nextcloud), adjuntando únicamente el enlace compartido.
+  \item \textbf{Formato seguro}: preferir PDF frente a \texttt{.docx} cuando no se requiere edición, para minimizar el riesgo de macros maliciosas.
+  \item \textbf{Compresión}: usar \texttt{.zip} o \texttt{.7z} para enviar múltiples ficheros o reducir el tamaño total.
+  \item \textbf{Nomenclatura}: nombres descriptivos, sin tildes ni espacios: \texttt{Informe\_Proyecto\_Mayo2024.pdf}.
+  \item \textbf{Verificación de extensión}: desconfiar de extensiones dobles o inusuales (\texttt{factura.pdf.exe}, \texttt{documento.zip.js}).
+  \item \textbf{Análisis antivirus}: todos los adjuntos recibidos deben analizarse antes de abrirlos, especialmente si el remitente es desconocido.
+\end{itemize}
+
+\subsection{Netiqueta: Normas de Conducta en el Correo Electrónico}
+
+La \textbf{netiqueta} (\textit{network etiquette}) agrupa las convenciones de comportamiento aceptable en las comunicaciones electrónicas. Su incumplimiento genera conflictos, ineficiencias y una mala imagen profesional.
+
+\textbf{Normas fundamentales:}
+\begin{itemize}
+  \item \textbf{Asunto claro y descriptivo}: facilita la búsqueda posterior, la priorización y el archivado. Ejemplo correcto: \textit{«Reunión revisión presupuesto Q3 — jueves 10:00»}.
+  \item \textbf{Uso correcto de destinatarios}:
+    \begin{itemize}
+      \item \textbf{Para (To)}: destinatarios que deben actuar o responder.
+      \item \textbf{CC} (\textit{copia}): personas que deben estar informadas pero no se espera que actúen.
+      \item \textbf{CCO / BCC} (\textit{copia oculta}): protege la privacidad en envíos masivos; los receptores no ven la lista completa de destinatarios.
+    \end{itemize}
+  \item \textbf{Responder a todos (\textit{Reply All})}: usar con criterio; solo cuando \textit{todos} los receptores necesitan la respuesta. El abuso genera \textit{spam} interno.
+  \item \textbf{MAYÚSCULAS}: se interpretan culturalmente como gritos; evitar su uso en el cuerpo del mensaje.
+  \item \textbf{Tono profesional}: adaptar el registro al contexto; evitar abreviaturas de mensajería instantánea en comunicaciones formales.
+  \item \textbf{Tiempo de respuesta}: máximo 24-48 horas en entornos profesionales. Activar el mensaje de ausencia (\textit{out of office}) cuando no se puede atender el correo con normalidad.
+  \item \textbf{Acuse de recibo}: confirmar la recepción cuando el remitente lo solicita explícitamente o el asunto es crítico.
+  \item \textbf{Cadenas y reenvíos}: evitar la propagación de bulos, memes o mensajes en cadena en el correo profesional.
+  \item \textbf{Privacidad de terceros}: no reenviar conversaciones privadas sin consentimiento del autor original.
+\end{itemize}
+
+\begin{practica}
+\textbf{Objetivo:} Crear una firma profesional, una plantilla reutilizable y aplicar las normas de netiqueta.
+
+\begin{enumerate}
+  \item Diseñar y configurar una firma de correo electrónico que incluya:
+    \begin{itemize}
+      \item Nombre completo, cargo ficticio y empresa ficticia
+      \item Teléfono y enlace a un perfil de LinkedIn ficticio
+      \item Cláusula de confidencialidad de dos líneas
+    \end{itemize}
+  \item Crear una plantilla para «Convocatoria de reunión de equipo» con los campos: asunto normalizado, objetivo de la reunión, fecha/hora, enlace de videoconferencia y orden del día.
+  \item Redactar un correo electrónico aplicando las normas de netiqueta: asunto descriptivo, uso correcto de CC y CCO con los contactos creados en la Sesión 2, adjunto en PDF inferior a 1 MB y firma insertada automáticamente.
+  \item El docente proporcionará un correo electrónico de ejemplo con infracciones de netiqueta. Identificar y justificar al menos cinco de ellas.
+\end{enumerate}
+\end{practica}
+
+% ==============================================================
+%  SESIÓN 4
+% ==============================================================
+\section{Sesión 4: Productividad y Gestión de Correo}
+
+Un profesional en activo puede recibir entre 50 y 300 mensajes diarios. Sin un sistema estructurado de procesado, el correo electrónico se convierte en una fuente de estrés y pérdida de información. Esta sesión proporciona las herramientas de automatización, categorización y búsqueda que transforman la bandeja de entrada en un sistema de trabajo eficiente.
+
+\subsection{Reglas y Filtros Automáticos}
+
+Las \textbf{reglas} (Outlook) o \textbf{filtros} (Thunderbird / Gmail) son instrucciones que el cliente de correo ejecuta automáticamente sobre los mensajes entrantes (y, en algunos clientes, también salientes) en función de condiciones definidas por el usuario.
+
+\textbf{Anatomía de una regla:} \quad \textbf{Condición(es)} \quad $\Rightarrow$ \quad \textbf{Acción(es)}
+
+\textbf{Condiciones habituales:}
+\begin{itemize}
+  \item El remitente contiene o es exactamente una dirección o dominio
+  \item El asunto contiene palabras clave específicas
+  \item El mensaje fue enviado a una lista de distribución
+  \item El tamaño del mensaje supera un umbral
+  \item El mensaje tiene adjuntos
+  \item El mensaje fue marcado con una prioridad determinada
+\end{itemize}
+
+\textbf{Acciones habituales:}
+\begin{itemize}
+  \item Mover o copiar a una carpeta destino
+  \item Marcar como leído automáticamente
+  \item Asignar categoría, etiqueta o bandera
+  \item Reenviar o redirigir a otro destinatario
+  \item Eliminar directamente (boletines no deseados)
+  \item Responder automáticamente con una plantilla
+\end{itemize}
+
+\textbf{Acceso a la gestión de reglas / filtros:}
+\begin{itemize}
+  \item Thunderbird: \texttt{Herramientas > Filtros de mensajes}
+  \item Outlook: \texttt{Inicio > Reglas > Administrar reglas y alertas...}
+  \item Gmail: \texttt{Configuración > Ver todos los ajustes > Filtros y direcciones bloqueadas}
+\end{itemize}
+
+\begin{notainfo}[Orden de ejecución de las reglas]
+Las reglas se evalúan en el orden en que aparecen en la lista. Si una regla mueve el mensaje a otra carpeta, las reglas siguientes pueden no ver el mensaje. En Thunderbird, usar la opción «No aplicar más filtros» al final de una regla para detener la cadena.
+\end{notainfo}
+
+\subsection{Etiquetas y Categorías}
+
+Las etiquetas (Gmail) o categorías de color (Outlook / Thunderbird) asignan metadatos visuales a los mensajes sin necesidad de moverlos a carpetas, lo que permite que un mismo mensaje pertenezca a múltiples contextos simultáneamente.
+
+\begin{itemize}
+  \item \textbf{Gmail}: etiquetas jerárquicas con color personalizable; un mensaje puede tener múltiples etiquetas. Las etiquetas son equivalentes a las carpetas: un mensaje con etiqueta «Proyectos/ClienteA» aparece en esa «carpeta virtual».
+  \item \textbf{Outlook}: categorías de color asignables con atajos de teclado (\texttt{Alt+H, C}); se sincronizan con Exchange y el calendario.
+  \item \textbf{Thunderbird}: etiquetas predefinidas (Importante, Trabajo, Personal, Por hacer, Más tarde) y totalmente personalizables.
+\end{itemize}
+
+\textbf{Estrategia de categorización por colores recomendada:}
+\begin{itemize}
+  \item {\color{rojocategoria}\textbf{Rojo}}: Urgente — requiere acción en las próximas horas
+  \item {\color{naranjapractica}\textbf{Naranja}}: Pendiente — requiere acción, sin urgencia inmediata
+  \item {\color{verdestatus}\textbf{Verde}}: Resuelto / Listo para archivar
+  \item {\color{azulsecundario}\textbf{Azul}}: Referencia / Documentación de consulta frecuente
+  \item \textbf{Gris}: Informativo — solo para lectura, sin acción requerida
+\end{itemize}
+
+\subsection{Búsqueda Avanzada}
+
+La búsqueda avanzada permite localizar mensajes con precisión en grandes volúmenes de correo.
+
+\textbf{Operadores de búsqueda en Gmail:}
+\begin{itemize}
+  \item \texttt{from:nombre@dominio.com} \quad mensajes de un remitente concreto
+  \item \texttt{to:destinatario@dominio.com} \quad mensajes enviados a una dirección
+  \item \texttt{subject:palabra} \quad búsqueda exclusiva en el campo asunto
+  \item \texttt{has:attachment} \quad mensajes con cualquier adjunto
+  \item \texttt{filename:informe.pdf} \quad mensajes con adjunto de nombre específico
+  \item \texttt{larger:5M} \quad mensajes de más de 5 MB (útil para liberar espacio)
+  \item \texttt{before:2024/01/01 after:2023/01/01} \quad rango de fechas
+  \item \texttt{label:etiqueta} \quad mensajes con etiqueta específica
+  \item \texttt{is:unread} \quad mensajes no leídos
+  \item \texttt{-from:spam@ejemplo.com} \quad excluir un remitente (operador negación)
+\end{itemize}
+
+En \textbf{Outlook}: \texttt{Ctrl+E} abre la barra de búsqueda; el panel «Búsqueda avanzada» permite filtrar por remitente, asunto, carpeta, rango de fechas y presencia de adjuntos. En \textbf{Thunderbird}: \texttt{Ctrl+Shift+F} abre la búsqueda global avanzada con filtros combinables.
+
+\subsection{Gestión del Spam y Correo No Deseado}
+
+\begin{itemize}
+  \item \textbf{Filtros bayesianos}: aprenden del comportamiento del usuario (Thunderbird utiliza un motor bayesiano configurable en \texttt{Herramientas > Configuración de cuentas > Correo no deseado}).
+  \item \textbf{Listas blancas y negras}: remitentes siempre permitidos o siempre bloqueados.
+  \item \textbf{SPF, DKIM y DMARC}: estándares de autenticación del dominio remitente verificados automáticamente por los servidores modernos; los mensajes que los fallan se penalizan o rechazan.
+  \item \textbf{Entrenamiento del filtro}: marcar como spam los falsos negativos y como «no es spam» los falsos positivos para mejorar progresivamente la precisión.
+  \item \textbf{Cancelar suscripción}: usar el enlace legítimo de baja (\textit{unsubscribe}) en newsletters conocidas; \textbf{nunca} hacerlo en correos sospechosos, pues puede confirmar que la dirección está activa.
+\end{itemize}
+
+\subsection{Archivado y Optimización del Almacenamiento}
+
+\begin{itemize}
+  \item \textbf{Archivado automático} (AutoArchive en Outlook): mueve mensajes anteriores a una fecha a un fichero \texttt{.pst} local, reduciendo el tamaño del buzón en el servidor.
+  \item \textbf{Archivado en Gmail}: el botón \textit{Archivar} (\texttt{E}) elimina el mensaje de la bandeja de entrada pero lo conserva accesible mediante búsqueda y etiquetas.
+  \item \textbf{Política de retención}: en entornos corporativos puede ser obligatorio conservar comunicaciones un mínimo de años (varía según sector y legislación). En España, la Ley de Servicios de la Sociedad de la Información (LSSI) establece plazos específicos.
+  \item \textbf{Exportación y copia de seguridad}: exportar correo en formato \texttt{.mbox} (Thunderbird) o \texttt{.pst} (Outlook) como copia de seguridad periódica.
+\end{itemize}
+
+\begin{practica}
+\textbf{Objetivo:} Implementar un sistema de productividad completo con reglas, etiquetas y búsqueda avanzada.
+
+\begin{enumerate}
+  \item Crear las siguientes reglas en el cliente de correo:
+    \begin{itemize}
+      \item \textbf{Regla 1}: mover a \texttt{Módulo SMR/Prácticas/} todos los mensajes cuyo asunto contenga «[SMR]».
+      \item \textbf{Regla 2}: marcar como leídos y archivar automáticamente los mensajes de un remitente de newsletter ficticio.
+      \item \textbf{Regla 3}: asignar la categoría de color rojo a mensajes que incluyan «URGENTE» en el asunto.
+    \end{itemize}
+  \item Aplicar las etiquetas de la estrategia de categorización definida en esta sesión a 10 mensajes de ejemplo.
+  \item Realizar las siguientes búsquedas avanzadas y documentar los resultados:
+    \begin{itemize}
+      \item Mensajes recibidos en los últimos 30 días que tengan adjunto.
+      \item Mensajes no leídos de los contactos creados en la Sesión 2.
+      \item Mensajes de más de 2 MB (para identificar posibles candidatos al archivado).
+    \end{itemize}
+  \item Entrenar el filtro antispam: marcar tres mensajes como spam y tres como «no es spam». Verificar que el filtro los clasifica correctamente al reenviárselos.
+  \item Exportar el buzón (o una carpeta) en formato \texttt{.mbox} y verificar que el fichero se ha generado correctamente.
+\end{enumerate}
+\end{practica}
+
+% ==============================================================
+%  SESIÓN 5
+% ==============================================================
+\section{Sesión 5: Gestión de la Agenda Electrónica (Calendario)}
+
+La agenda electrónica ha evolucionado desde un simple sustituto del calendario en papel hasta convertirse en la herramienta de coordinación corporativa por excelencia. Aplicaciones como \textbf{Thunderbird + Extensión Calendar}, \textbf{Microsoft Outlook / Teams}, \textbf{Google Calendar} o \textbf{Nextcloud Calendar} implementan el estándar \textbf{CalDAV} para la sincronización de eventos entre dispositivos y usuarios.
+
+\subsection{Configuración del Calendario}
+
+\subsubsection*{Protocolos y formatos de sincronización}
+\begin{itemize}
+  \item \textbf{CalDAV}: estándar abierto (RFC 4791) para sincronización de calendarios sobre HTTP/HTTPS; soportado por la mayoría de clientes y servidores modernos.
+  \item \textbf{iCalendar (.ics)}: formato de fichero estándar (RFC 5545) para importar y exportar eventos. Puede contener eventos, tareas y alarmas.
+  \item \textbf{Exchange Calendar / EWS}: protocolo propietario de Microsoft; nativo en Outlook; soporte en clientes de terceros mediante \textit{Exchange Web Services}.
+  \item \textbf{Google Calendar API}: para integración programática y sincronización con herramientas de terceros mediante OAuth 2.0.
+\end{itemize}
+
+\subsubsection*{Calendarios múltiples}
+
+Es una práctica recomendada gestionar varios calendarios independientes dentro del mismo cliente, con códigos de color diferenciados:
+
+\begin{itemize}
+  \item \textbf{Calendario personal}: compromisos privados e intransferibles.
+  \item \textbf{Calendario profesional}: reuniones de trabajo, formaciones, plazos de entrega.
+  \item \textbf{Calendario de equipo / departamento}: eventos compartidos y visibles para el grupo.
+  \item \textbf{Calendario de festivos}: días no laborables nacionales, autonómicos y locales (importable como fichero \texttt{.ics} desde muchos proveedores).
+\end{itemize}
+
+\subsection{Creación y Gestión de Citas y Eventos}
+
+\textbf{Tipos de entradas en el calendario:}
+\begin{itemize}
+  \item \textbf{Cita}: evento con fecha y horas de inicio / fin; afecta únicamente al propio calendario del usuario.
+  \item \textbf{Reunión}: cita con convocatoria a participantes externos; genera solicitudes de aceptación / rechazo / tentativo que el organizador puede seguir.
+  \item \textbf{Evento de todo el día}: sin hora específica; idóneo para cumpleaños, plazos administrativos o desplazamientos de jornada completa.
+  \item \textbf{Recordatorio independiente}: alerta puntual sin asociar a ningún bloque de tiempo del calendario.
+\end{itemize}
+
+\textbf{Campos relevantes al crear un evento:}
+\begin{itemize}
+  \item Título descriptivo y ubicación (física o URL de videoconferencia)
+  \item Fecha y hora de inicio / fin con zona horaria correcta (especialmente relevante en equipos distribuidos)
+  \item Descripción o agenda de la reunión
+  \item Participantes y recursos (salas de reuniones, proyectores, equipos)
+  \item Estado de disponibilidad: Libre, Provisional, Ocupado, Fuera de la oficina
+  \item Visibilidad: Pública, Privada, Confidencial
+  \item Adjuntos: documentación previa a la reunión (acta anterior, presentación)
+\end{itemize}
+
+\subsection{Eventos Periódicos (Recurrentes)}
+
+Los eventos recurrentes automatizan la creación de compromisos que se repiten según un patrón definido:
+
+\begin{itemize}
+  \item \textbf{Diaria}: todos los días o cada N días (ej.: cada 2 días).
+  \item \textbf{Semanal}: uno o varios días de la semana (ej.: lunes y miércoles de 9:00 a 10:00).
+  \item \textbf{Mensual}: el día N del mes, o «el primer lunes de cada mes», o «el último día laborable».
+  \item \textbf{Anual}: útil para cumpleaños, revisiones anuales, renovación de licencias de software.
+  \item \textbf{Fin de la recurrencia}: sin fin definido, tras N repeticiones, o hasta una fecha determinada.
+\end{itemize}
+
+Al modificar un evento de la serie, el cliente pregunta si el cambio afecta \textit{solo a esta ocurrencia}, \textit{a esta y las siguientes} o \textit{a todas las ocurrencias de la serie}.
+
+\subsection{Recordatorios y Notificaciones}
+
+\begin{itemize}
+  \item \textbf{Recordatorio global}: tiempo predeterminado antes de cada evento; configurable en las opciones del calendario.
+  \item \textbf{Recordatorio específico}: tiempo personalizado para un evento concreto; sobreescribe el global.
+  \item \textbf{Múltiples recordatorios}: algunos clientes permiten cadenas de alertas (ej.: 1 semana, 1 día y 1 hora antes del evento).
+  \item \textbf{Canal de notificación}: ventana emergente (\textit{popup}), correo electrónico de aviso, notificación \textit{push} en el dispositivo móvil o SMS.
+\end{itemize}
+
+\subsection{Gestión de Tareas}
+
+Las tareas (\textit{to-do items}) complementan el calendario con compromisos que tienen fecha límite pero no una hora de inicio específica:
+
+\begin{itemize}
+  \item \textbf{Campos principales}: título, fecha de vencimiento, prioridad (alta / normal / baja), porcentaje de completado, descripción.
+  \item \textbf{Categorías}: personal, profesional, proyecto específico.
+  \item \textbf{Integración}: Outlook integra tareas con \textit{Microsoft To Do} y las muestra junto al calendario; Google Tasks se integra nativamente con Google Calendar; Thunderbird gestiona tareas mediante la extensión Calendar.
+  \item \textbf{Estándar abierto}: las tareas se almacenan en formato \textbf{iCalendar VTODO}, lo que garantiza portabilidad entre plataformas.
+\end{itemize}
+
+\subsection{Calendarios Compartidos y Trabajo Colaborativo}
+
+\begin{itemize}
+  \item \textbf{Compartición interna} (Exchange / Microsoft 365 / Google Workspace): niveles de permiso diferenciados:
+    \begin{itemize}
+      \item \textit{Solo disponibilidad}: el receptor ve si estás libre u ocupado, sin detalles del evento.
+      \item \textit{Detalles limitados}: el receptor ve el título de los eventos.
+      \item \textit{Detalles completos}: acceso completo a toda la información del calendario.
+      \item \textit{Editor}: el receptor puede crear, modificar y eliminar eventos en el calendario ajeno.
+    \end{itemize}
+  \item \textbf{Publicación como URL iCal}: exportar el calendario como enlace de suscripción; terceros pueden añadirlo a su cliente y recibirá actualizaciones automáticamente.
+  \item \textbf{Reserva de recursos} (Exchange): salas de reuniones y equipos se gestionan como «buzones de recurso»; se reservan directamente desde la convocatoria de reunión.
+  \item \textbf{Asistente para reuniones} (Outlook: \texttt{Vista de programación}; Google Calendar: \textit{Encontrar un horario}): muestra la disponibilidad simultánea de todos los convocados para encontrar el horario que minimiza los conflictos.
+\end{itemize}
+
+\begin{practica}
+\textbf{Objetivo:} Configurar un calendario operativo con eventos, recurrencias y un evento compartido.
+
+\begin{enumerate}
+  \item Configurar un nuevo calendario llamado «SMR – Formación» con un color identificativo distinto al calendario personal.
+  \item Crear los siguientes eventos:
+    \begin{itemize}
+      \item \textbf{Evento 1}: «Examen UD8 – Correo y Agenda», fecha de la próxima evaluación del módulo, todo el día, recordatorio 2 días antes por correo electrónico y 30 minutos antes como \textit{popup}.
+      \item \textbf{Evento 2}: «Reunión semanal de equipo», todos los lunes de 9:00 a 9:30, recurrente durante las próximas 8 semanas, recordatorio 15 minutos antes.
+      \item \textbf{Evento 3}: «Renovación de licencias antivirus», anual el 1 de diciembre, estado «Fuera de la oficina», visibilidad Privada.
+    \end{itemize}
+  \item Crear dos tareas: «Entregar práctica UD7» (vencimiento: esta semana, prioridad alta) y «Leer documentación de Thunderbird» (sin fecha de vencimiento, prioridad baja).
+  \item Exportar el calendario «SMR – Formación» en formato \texttt{.ics} y abrir el fichero con un editor de texto para identificar los bloques VEVENT y VTODO.
+  \item \textit{(Actividad avanzada)}: compartir el calendario con un compañero concediéndole permiso de «Detalles completos». Usar el asistente de reuniones para encontrar un horario libre para ambos.
+\end{enumerate}
+\end{practica}
+
+% ==============================================================
+%  SESIÓN 6
+% ==============================================================
+\section{Sesión 6: Información y Sindicación de Contenidos}
+
+La \textbf{vigilancia tecnológica} consiste en la identificación, seguimiento y análisis sistemático de información relevante del entorno tecnológico y del sector profesional. En esta sesión se estudian los grupos de noticias Usenet como antecedente histórico y la sindicación de contenidos RSS como herramienta plenamente vigente para el profesional de sistemas en 2024.
+
+\subsection{Foros de Noticias: Usenet y Newsgroups}
+
+\textbf{Usenet} (1979) es uno de los sistemas de comunicación distribuida más antiguos de Internet y el precursor directo de los foros web, las listas de correo y las redes sociales temáticas. Aunque su uso masivo ha declinado, mantiene comunidades técnicas activas y una relevancia histórica indiscutible.
+
+\subsubsection*{Arquitectura de Usenet}
+\begin{itemize}
+  \item \textbf{Protocolo NNTP} (\textit{Network News Transfer Protocol}, RFC 3977): gestiona la distribución y el acceso a artículos entre servidores de noticias; puerto 119 (sin cifrar) y 563 (NNTPS con TLS).
+  \item \textbf{Servidores de noticias}: almacenan y replican artículos entre sí mediante acuerdos de \textit{peering}; un artículo publicado en un servidor se propaga por toda la red Usenet en pocas horas.
+  \item \textbf{Jerarquía de grupos de noticias}: organización temática mediante nombres jerárquicos separados por puntos:
+    \begin{itemize}
+      \item \texttt{comp.*} $\to$ Informática y tecnología (\texttt{comp.os.linux}, \texttt{comp.security.firewalls})
+      \item \texttt{sci.*} $\to$ Ciencias experimentales y aplicadas
+      \item \texttt{es.*} $\to$ Jerarquía en español (España y Latinoamérica)
+      \item \texttt{alt.*} $\to$ Grupos alternativos sin restricciones de creación formal
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Clientes de noticias NNTP}
+\begin{itemize}
+  \item \textbf{Thunderbird}: soporte nativo para grupos de noticias (\texttt{Archivo > Nuevo > Cuenta de noticias}).
+  \item \textbf{Pan News Reader}: cliente especializado, multiplataforma y libre.
+  \item \textbf{Google Groups}: interfaz web que archiva mensajes de Usenet desde 1995 (el mayor archivo histórico de Usenet disponible).
+\end{itemize}
+
+\subsubsection*{Legado histórico}
+Usenet introdujo conceptos que hoy son universales: \textit{hilos de conversación}, \textit{moderación comunitaria}, \textit{FAQ}, \textit{spoiler}, \textit{trolling} y \textit{spam} (el primer spam documentado fue enviado a Usenet el 12 de abril de 1994 por el despacho de abogados Canter \& Siegel).
+
+\subsection{Sindicación de Contenidos: RSS y Atom}
+
+\textbf{RSS} (\textit{Really Simple Syndication}, versión 2.0, 2002) es un formato XML estandarizado que permite a los sitios web publicar resúmenes actualizados de sus contenidos para que los usuarios puedan suscribirse y recibirlos automáticamente, sin necesidad de visitar manualmente cada sitio web.
+
+\subsubsection*{Arquitectura del sistema RSS}
+\begin{itemize}
+  \item \textbf{Feed RSS}: fichero XML publicado por el sitio web con los artículos o actualizaciones más recientes. La URL del feed suele encontrarse en el \texttt{<head>} de la página HTML o buscando \texttt{/feed}, \texttt{/rss.xml} o \texttt{/atom.xml}.
+  \item \textbf{Lector de feeds (agregador)}: aplicación o servicio que consulta periódicamente los feeds suscritos y los presenta de forma unificada y normalizada.
+  \item \textbf{Atom} (RFC 4287): formato alternativo técnicamente superior a RSS 2.0; resuelve ambigüedades de la especificación RSS; compatible con todos los lectores modernos.
+\end{itemize}
+
+\subsubsection*{Estructura de un fichero RSS (ejemplo simplificado)}
+
+\begin{lstlisting}[language=XML, caption={Estructura básica de un feed RSS 2.0}]
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Blog de Seguridad Informática</title>
+    <link>https://www.ejemplo.com</link>
+    <description>Alertas y noticias sobre ciberseguridad</description>
+    <language>es</language>
+    <lastBuildDate>Mon, 15 Apr 2024 10:00:00 +0200</lastBuildDate>
+    <item>
+      <title>Nueva vulnerabilidad crítica en OpenSSL</title>
+      <link>https://www.ejemplo.com/articulo/cve-2024-123</link>
+      <description>Se ha identificado una vulnerabilidad de tipo
+      buffer overflow en OpenSSL 3.x que permite...</description>
+      <pubDate>Mon, 15 Apr 2024 09:30:00 +0200</pubDate>
+      <guid>https://www.ejemplo.com/articulo/cve-2024-123</guid>
+    </item>
+  </channel>
+</rss>
+\end{lstlisting}
+
+\subsubsection*{Lectores de feeds recomendados (2024)}
+\begin{itemize}
+  \item \textbf{Thunderbird}: integra lector de feeds nativamente. Configuración: \texttt{Archivo > Nuevo > Cuenta de Noticias y Blogs}; añadir feeds desde el menú de la cuenta.
+  \item \textbf{Feedly}: servicio web con versión gratuita generosa; organización por colecciones; integración con herramientas de productividad (Notion, Slack).
+  \item \textbf{FreshRSS}: solución de código abierto autoalojable; API compatible con múltiples aplicaciones móviles (EasyRSS, NetNewsWire).
+  \item \textbf{Miniflux}: lector minimalista autoalojable con filosofía de privacidad; mínimo consumo de recursos.
+  \item \textbf{Nextcloud News}: complemento para instalaciones Nextcloud; sincronización con clientes Android e iOS.
+\end{itemize}
+
+\subsection{Aplicación Práctica: Sistema de Vigilancia Tecnológica}
+
+La sindicación RSS permite construir un sistema de vigilancia tecnológica personalizado, fiable y libre de algoritmos de recomendación.
+
+\textbf{Fuentes RSS esenciales para el profesional de sistemas (2024):}
+\begin{itemize}
+  \item \textbf{Seguridad}: INCIBE-CERT, CCN-CERT, CISA (EE.UU.), NVD (\textit{National Vulnerability Database}), The Hacker News, Krebs on Security.
+  \item \textbf{Sistemas Linux}: LWN.net, Phoronix, MuyLinux, DistroWatch.
+  \item \textbf{Redes y virtualización}: The Register, Packet Pushers, Network World.
+  \item \textbf{Actualizaciones de software}: los proyectos de software libre publican feeds de sus listas de cambios (\textit{changelog}) y anuncios de versiones (Mozilla, Apache, Debian Security Announcements).
+\end{itemize}
+
+\textbf{Flujo de trabajo diario con RSS:}
+\begin{enumerate}
+  \item Revisar el agregador de feeds una o dos veces al día (no en tiempo real, para evitar interrupciones).
+  \item Marcar con estrella o guardar los artículos que requieren lectura completa.
+  \item Etiquetar los artículos relevantes por categoría (seguridad, sistemas, redes).
+  \item Exportar periódicamente la lista de suscripciones en formato \textbf{OPML} (\textit{Outline Processor Markup Language}) como copia de seguridad portable entre lectores.
+\end{enumerate}
+
+\begin{notainfo}[RSS frente a redes sociales para la vigilancia tecnológica]
+A diferencia de las redes sociales, el RSS garantiza la recepción del \textbf{100\% de los artículos publicados} por las fuentes suscritas, sin filtros algorítmicos, sin publicidad y sin ruido. Esto lo convierte en la herramienta más fiable y eficiente para el seguimiento técnico de seguridad, actualizaciones de software y novedades del sector.
+\end{notainfo}
+
+\begin{practica}
+\textbf{Objetivo:} Configurar un sistema de vigilancia tecnológica mediante RSS en Thunderbird.
+
+\begin{enumerate}
+  \item Añadir una cuenta de blogs y noticias en Thunderbird (\texttt{Archivo > Nuevo > Cuenta de Noticias y Blogs}).
+  \item Suscribirse a al menos tres feeds RSS:
+    \begin{itemize}
+      \item \textbf{Seguridad}: INCIBE-CERT (enlace de feed disponible en su web oficial).
+      \item \textbf{Sistemas}: un blog técnico de elección propia (Linux, virtualización, redes\ldots).
+      \item \textbf{Actualidad tecnológica}: una fuente de noticias TIC en español.
+    \end{itemize}
+  \item Organizar las suscripciones en carpetas temáticas: \texttt{Seguridad/}, \texttt{Sistemas/}, \texttt{Novedades/}.
+  \item Leer al menos dos artículos recientes de cada carpeta y escribir un resumen de 3 líneas por artículo, indicando: título, fuente y relevancia profesional.
+  \item Exportar las suscripciones en formato OPML desde \texttt{Herramientas > Exportar} y guardar el fichero como \texttt{mis\_feeds.opml}. Verificar su estructura XML con un editor de texto.
+  \item \textbf{Reflexión final (5 líneas)}: comparar la experiencia de seguir información técnica por RSS con el seguimiento mediante redes sociales. ¿Qué ventajas e inconvenientes ofrece cada método para el trabajo cotidiano de un técnico de sistemas?
+\end{enumerate}
+\end{practica}
+
+% ==============================================================
+%  ANEXOS
+% ==============================================================
+\appendix
+
+\section{Glosario de Términos Técnicos}
+
+\begin{description}[style=nextline, leftmargin=2.5cm, labelwidth=2.2cm]
+  \item[Atom] Formato XML alternativo a RSS (RFC 4287) para la distribución de contenidos sindicados; técnicamente más riguroso que RSS 2.0.
+  \item[CalDAV] Protocolo estándar (RFC 4791) para la sincronización de calendarios entre cliente y servidor sobre HTTP/HTTPS.
+  \item[DKIM] \textit{DomainKeys Identified Mail}: firma criptográfica en la cabecera del mensaje que verifica que fue enviado legítimamente por el dominio declarado.
+  \item[DMARC] \textit{Domain-based Message Authentication, Reporting and Conformance}: política DNS que especifica cómo los servidores receptores deben tratar mensajes que fallan las verificaciones SPF y DKIM.
+  \item[EWS] \textit{Exchange Web Services}: API SOAP de Microsoft para el acceso programático a Exchange Server; utilizada por clientes de terceros para correo, calendario y contactos.
+  \item[IMAP] \textit{Internet Message Access Protocol}: protocolo de acceso al correo que mantiene los mensajes en el servidor y sincroniza el estado entre múltiples dispositivos.
+  \item[MTA] \textit{Mail Transfer Agent}: servidor responsable de la transferencia de mensajes entre dominios mediante SMTP.
+  \item[NNTP] \textit{Network News Transfer Protocol}: protocolo de transferencia de artículos entre servidores y clientes Usenet.
+  \item[OAuth 2.0] Estándar de autorización que permite a aplicaciones acceder a recursos del usuario sin manejar directamente la contraseña.
+  \item[OPML] \textit{Outline Processor Markup Language}: formato XML para exportar e importar listas de suscripciones RSS/Atom entre lectores de feeds.
+  \item[POP3] \textit{Post Office Protocol v3}: protocolo de descarga de correo que transfiere mensajes del servidor al cliente local, eliminándolos del servidor por defecto.
+  \item[RSS] \textit{Really Simple Syndication}: formato XML para la publicación de contenidos actualizados de forma estructurada y suscribible.
+  \item[SMTP] \textit{Simple Mail Transfer Protocol}: protocolo estándar para el envío de correo electrónico entre servidores y desde clientes a servidores.
+  \item[SPF] \textit{Sender Policy Framework}: registro DNS que lista los servidores IP autorizados a enviar correo en nombre de un dominio.
+  \item[TLS] \textit{Transport Layer Security}: protocolo de cifrado en tránsito. TLS 1.2 y 1.3 son los estándares vigentes en 2024; SSL y TLS 1.0/1.1 están obsoletos.
+  \item[vCard] Formato estándar de fichero (.vcf, RFC 6350) para el intercambio de datos de contacto entre aplicaciones y dispositivos.
+\end{description}
+
+\section{Rúbrica de Evaluación}
+
+\begin{table}[ht]
+\centering
+\caption{Criterios de evaluación — Unidad Didáctica 8}
+\label{tab:rubrica}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{4.2cm} X X X X}
+\toprule
+\textbf{Criterio de evaluación} & \textbf{Insuficiente (0–4)} & \textbf{Suficiente (5–6)} & \textbf{Notable (7–8)} & \textbf{Sobresaliente (9–10)} \\
+\midrule
+Configuración de cuentas IMAP/SMTP & No completa la configuración & Con ayuda del docente & Autónomo con parámetros dados & Autónomo + SSL/TLS + diagnóstico de errores \\
+\midrule
+Organización de carpetas y contactos & Sin estructura reconocible & Estructura básica correcta & Bien estructurado y consistente & Eficiente, con listas de distribución y exportación \\
+\midrule
+Firma, plantillas y netiqueta & No aplica los conceptos & Aplica con errores & Aplica correctamente & Los argumenta y adapta al contexto \\
+\midrule
+Reglas y filtros automáticos & No crea ninguna regla & 1 regla funcional & 3+ reglas bien configuradas & Reglas encadenadas + entrenamiento del filtro spam \\
+\midrule
+Gestión del calendario y tareas & No utiliza el calendario & Crea eventos básicos & Eventos recurrentes + recordatorios & Compartido + exportado + VTODO \\
+\midrule
+Suscripción y uso de RSS & No configura ningún feed & 1 feed sin organización & 3 feeds en carpetas temáticas & OPML exportado + resúmenes + reflexión crítica \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}
