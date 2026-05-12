@@ -181,6 +181,127 @@ td.a{color:#1460a0;font-weight:700} td.b{color:#136b38;font-weight:700}
 footer{background:#0b1e33;color:rgba(255,255,255,.65);text-align:center;padding:2.4rem 2rem;font-size:.83rem}
 footer strong{color:#fff}
 footer em{display:block;margin-top:.4rem;opacity:.4;font-size:.75rem;font-style:normal}
+
+/* ══════════════════════════════════
+   TRIVIAL — ESTILOS
+══════════════════════════════════ */
+#trivialCTA{background:linear-gradient(135deg,#0b2f57,#1a7fd4);padding:4rem 2rem;text-align:center}
+#trivialCTA h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;color:#fff;margin-bottom:.6rem}
+#trivialCTA p{color:rgba(255,255,255,.82);max-width:520px;margin:0 auto 1.8rem;font-size:.97rem}
+.trv-launch{background:var(--ac);color:#fff;border:none;padding:1rem 2.6rem;border-radius:12px;
+  font-size:1.05rem;font-weight:800;cursor:pointer;transition:all .22s;letter-spacing:.3px;
+  box-shadow:0 6px 24px rgba(230,115,0,.4)}
+.trv-launch:hover{background:var(--al);transform:translateY(-2px);box-shadow:0 8px 32px rgba(230,115,0,.5)}
+.trv-rules{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.trv-rule{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;
+  padding:.7rem 1.2rem;color:#fff;font-size:.83rem}
+.trv-rule b{display:block;font-size:1.2rem;font-weight:900}
+
+/* Overlay */
+.tov{position:fixed;inset:0;z-index:9999;background:rgba(5,18,38,.92);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:1rem}
+.tov.open{display:flex}
+
+/* Modal container */
+.tmod{background:#fff;border-radius:18px;width:100%;max-width:780px;max-height:92vh;
+  overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.5);display:flex;flex-direction:column}
+
+/* Modal header */
+.thdr{background:linear-gradient(135deg,#0a4f8c,#1a7fd4);color:#fff;padding:1.2rem 1.8rem;
+  border-radius:18px 18px 0 0;display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;position:sticky;top:0;z-index:10}
+.thdr-left{display:flex;align-items:center;gap:1rem}
+.thdr h3{font-size:1rem;font-weight:800;margin:0}
+.thdr small{opacity:.75;font-size:.78rem}
+.tclose{background:rgba(255,255,255,.15);border:none;color:#fff;width:34px;height:34px;
+  border-radius:50%;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;
+  justify-content:center;transition:background .2s;flex-shrink:0}
+.tclose:hover{background:rgba(255,255,255,.3)}
+.tlive{background:rgba(255,255,255,.15);border-radius:8px;padding:.3rem .75rem;
+  font-size:.8rem;font-weight:700;text-align:center}
+.tlive b{display:block;font-size:1.1rem;font-weight:900}
+
+/* Screens */
+.tscr{padding:2rem 2rem 2.5rem;flex:1}
+
+/* Intro screen */
+.tintro-hero{font-size:4rem;margin-bottom:.8rem}
+.tintro h2{font-size:1.6rem;font-weight:900;color:var(--p);margin-bottom:.5rem}
+.tintro p{color:var(--mu);margin-bottom:1.5rem;line-height:1.55}
+.tintro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.8rem}
+.tig{background:var(--bg);border-radius:10px;padding:1rem;text-align:center}
+.tig .tval{font-size:1.6rem;font-weight:900;display:block}
+.tig.fc .tval{color:#1a8a3a}
+.tig.me .tval{color:#d46c00}
+.tig.df .tval{color:#c0392b}
+.tig small{font-size:.75rem;color:var(--mu)}
+.tprize{background:linear-gradient(135deg,#fffbe6,#fff8cc);border:2px solid #f0c040;
+  border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.5rem;font-size:.9rem;color:#5a4200}
+.tprize b{color:#b8860b}
+
+/* Progress bar */
+.tprogw{background:var(--bd);border-radius:999px;height:6px;margin-bottom:.3rem}
+.tprogb{background:linear-gradient(90deg,var(--p),var(--pl));height:6px;border-radius:999px;transition:width .4s ease}
+.tprog-lbl{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mu);margin-bottom:1.2rem}
+
+/* Difficulty badge */
+.dbadge{display:inline-block;padding:.22rem .75rem;border-radius:999px;font-size:.72rem;
+  font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.9rem}
+.dbadge.fc{background:#d4f7e0;color:#0d6b2e}
+.dbadge.me{background:#fde8cc;color:#a84d00}
+.dbadge.df{background:#fdd;color:#8b0000}
+
+/* Question */
+.tqtxt{font-size:1.08rem;font-weight:700;color:var(--tx);margin-bottom:1.3rem;line-height:1.45}
+.topts{display:flex;flex-direction:column;gap:.65rem}
+.topt{background:var(--bg);border:2px solid var(--bd);color:var(--tx);padding:.8rem 1.1rem;
+  border-radius:10px;cursor:pointer;font-size:.9rem;text-align:left;transition:all .2s;width:100%;font-family:inherit}
+.topt:hover:not(:disabled){background:#e8f0fa;border-color:var(--pl);transform:translateX(3px)}
+.topt.tok{background:#d4f7e0;border-color:#27ae60;color:#0d4d1f;font-weight:700}
+.topt.ter{background:#fdd;border-color:#e74c3c;color:#5c0000}
+.topt:disabled{cursor:default}
+.tfb{margin-top:1rem;padding:.8rem 1rem;border-radius:9px;font-size:.86rem;line-height:1.55;display:none}
+.tfb.show{display:block}
+.tfb.tok{background:#d4f7e0;border-left:4px solid #27ae60;color:#0d4d1f}
+.tfb.ter{background:#fdd;border-left:4px solid #e74c3c;color:#5c0000}
+.tnext{margin-top:1.1rem;background:var(--p);color:#fff;border:none;padding:.8rem 2rem;
+  border-radius:10px;cursor:pointer;font-size:.92rem;font-weight:700;width:100%;
+  transition:all .2s;display:none;font-family:inherit}
+.tnext.show{display:block}
+.tnext:hover{background:var(--pl);transform:translateY(-1px)}
+
+/* Results screen */
+.tres{text-align:center;padding:2rem}
+.tres-score{font-size:5rem;font-weight:900;color:var(--p);line-height:1;margin-bottom:.2rem}
+.tres-max{font-size:1rem;color:var(--mu);margin-bottom.5rem}
+.tres-medal{font-size:4rem;margin:1rem 0}
+.tres-title{font-size:1.5rem;font-weight:900;color:var(--p);margin-bottom:.5rem}
+.tres-msg{color:var(--mu);margin-bottom:1.5rem;line-height:1.5}
+.tres-btns{display:flex;flex-direction:column;gap:.75rem;max-width:340px;margin:0 auto}
+.tbtn-pdf{background:linear-gradient(135deg,#e67300,#ff9420);color:#fff;border:none;
+  padding:1rem 1.5rem;border-radius:12px;cursor:pointer;font-size:.97rem;font-weight:800;
+  transition:all .22s;width:100%;font-family:inherit}
+.tbtn-pdf:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(230,115,0,.4)}
+.tbtn-pdf:disabled{background:#ccc;cursor:not-allowed;transform:none;box-shadow:none}
+.tbtn-restart{background:var(--bg);color:var(--p);border:2px solid var(--bd);padding:.9rem 1.5rem;
+  border-radius:12px;cursor:pointer;font-size:.9rem;font-weight:700;width:100%;
+  transition:all .2s;font-family:inherit}
+.tbtn-restart:hover{background:var(--bd)}
+.tres-locked{font-size:.8rem;color:#e67300;font-weight:600;margin-top:.4rem}
+
+/* Score bar in results */
+.tres-bar-wrap{background:var(--bd);border-radius:999px;height:14px;margin:1rem 0 .3rem;overflow:hidden}
+.tres-bar{height:14px;border-radius:999px;transition:width 1s ease .3s}
+.tres-bar.gold{background:linear-gradient(90deg,#f0c040,#f5a623)}
+.tres-bar.silver{background:linear-gradient(90deg,#a8b8c8,#78909c)}
+.tres-bar.bronze{background:linear-gradient(90deg,#cd7f32,#b8681a)}
+.tres-bar.fail{background:linear-gradient(90deg,#e74c3c,#c0392b)}
+.tres-bar-lbl{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mu);margin-bottom:1.2rem}
+
+@media(max-width:600px){
+  .tintro-grid{grid-template-columns:1fr 1fr}
+  .thdr h3{font-size:.88rem}
+}
 </style>
 </head>
 <body>
@@ -193,6 +314,7 @@ footer em{display:block;margin-top:.4rem;opacity:.4;font-size:.75rem;font-style:
     <li><a href="#comparador">POP3 vs IMAP</a></li>
     <li><a href="#practicas">Prácticas</a></li>
     <li><a href="#quiz">Test</a></li>
+    <li><a href="#trivialCTA" style="background:var(--ac);color:#fff;border-radius:6px">🏆 Trivial</a></li>
   </ul>
   <button class="hbg" id="mb">&#9776;</button>
 </nav>
@@ -542,6 +664,97 @@ footer em{display:block;margin-top:.4rem;opacity:.4;font-size:.75rem;font-style:
 </div>
 </section>
 
+<!-- TRIVIAL CTA -->
+<section id="trivialCTA">
+  <div style="max-width:680px;margin:0 auto">
+    <div style="font-size:3.5rem;margin-bottom:.8rem">🏆</div>
+    <h2>Reto Trivial — 50 Preguntas</h2>
+    <p>Pon a prueba todo lo aprendido en la UD8. 3 niveles de dificultad, puntuación máxima de 100 puntos.<br>
+    <strong style="color:#ffe08a">Consigue ≥ 70 puntos y desbloquea el PDF con todas las respuestas.</strong></p>
+    <div class="trv-rules">
+      <div class="trv-rule"><b style="color:#6edd96">15</b>Preguntas Fáciles<br><small>1 pt c/u</small></div>
+      <div class="trv-rule"><b style="color:#ffb84d">20</b>Preguntas Intermedias<br><small>2 pts c/u</small></div>
+      <div class="trv-rule"><b style="color:#ff7070">15</b>Preguntas Difíciles<br><small>3 pts c/u</small></div>
+      <div class="trv-rule"><b style="color:#ffe08a">100</b>Puntuación máxima<br><small>PDF ≥ 70 pts</small></div>
+    </div>
+    <button class="trv-launch" onclick="openTrival()">⚡ Comenzar el Trivial</button>
+  </div>
+</section>
+
+<!-- TRIVIAL MODAL -->
+<div class="tov" id="tov">
+  <div class="tmod">
+
+    <!-- HEADER -->
+    <div class="thdr">
+      <div class="thdr-left">
+        <div>
+          <h3>🏆 Trivial UD8 — Correo y Agenda</h3>
+          <small id="thdr-sub">50 preguntas · Puntuación máxima: 100 pts</small>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.75rem">
+        <div class="tlive" id="tlivescore" style="display:none">
+          <small>Puntos</small>
+          <b id="tscoreLive">0</b>
+        </div>
+        <button class="tclose" onclick="closeTrival()" title="Cerrar">✕</button>
+      </div>
+    </div>
+
+    <!-- INTRO -->
+    <div class="tscr" id="tIntro">
+      <div style="text-align:center" class="tintro">
+        <div class="tintro-hero">🎯</div>
+        <h2>¿Estás listo para el reto?</h2>
+        <p>50 preguntas sobre los contenidos de la UD8. Las preguntas son de 3 niveles de dificultad.<br>
+        Responde con cuidado: tras cada respuesta verás una explicación técnica.</p>
+        <div class="tintro-grid">
+          <div class="tig fc"><span class="tval">15</span><small>Fácil · 1 pt</small></div>
+          <div class="tig me"><span class="tval">20</span><small>Intermedio · 2 pts</small></div>
+          <div class="tig df"><span class="tval">15</span><small>Difícil · 3 pts</small></div>
+        </div>
+        <div class="tprize">🏅 <b>Premio:</b> Supera los <b>70 puntos</b> sobre 100 y desbloquearás el <b>PDF completo con las 50 preguntas y respuestas comentadas.</b></div>
+        <button class="trv-launch" onclick="startTrival()">🚀 ¡Empezar ahora!</button>
+      </div>
+    </div>
+
+    <!-- GAME -->
+    <div class="tscr" id="tGame" style="display:none">
+      <div class="tprogw"><div class="tprogb" id="tprogb" style="width:0%"></div></div>
+      <div class="tprog-lbl">
+        <span id="tprog-txt">Pregunta 1 de 50</span>
+        <span id="tprog-pts">0 / 100 pts</span>
+      </div>
+      <div id="tdiff" class="dbadge fc">Fácil</div>
+      <div class="tqtxt" id="tqtxt">Cargando...</div>
+      <div class="topts" id="topts"></div>
+      <div class="tfb" id="tfb"></div>
+      <button class="tnext" id="tnext" onclick="nextTrival()"></button>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="tscr" id="tResult" style="display:none">
+      <div class="tres">
+        <div class="tres-medal" id="tmedal">🏆</div>
+        <div class="tres-score" id="tscore-final">0</div>
+        <div class="tres-max">puntos sobre 100</div>
+        <div class="tres-bar-wrap"><div class="tres-bar" id="tres-bar" style="width:0%"></div></div>
+        <div class="tres-bar-lbl"><span>0</span><span>70 (Premio)</span><span>100</span></div>
+        <div class="tres-title" id="tres-title">Resultado</div>
+        <div class="tres-msg" id="tres-msg">...</div>
+        <div class="tres-btns">
+          <button class="tbtn-pdf" id="tbtn-pdf" onclick="generateTrivialPDF()">📄 Descargar PDF con todas las respuestas</button>
+          <div class="tres-locked" id="tlock-msg"></div>
+          <button class="tbtn-restart" onclick="restartTrival()">🔄 Repetir el trivial</button>
+          <button class="tbtn-restart" onclick="closeTrival()">✕ Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
 <!-- FOOTER -->
 <footer>
   <strong>UD8 · Gestión de Correo y Agenda Electrónica</strong><br>
@@ -670,6 +883,389 @@ function restart() {
 }
 
 loadQ();
+</script>
+
+<!-- ══════════════════════════════════════
+     TRIVIAL — JAVASCRIPT (50 preguntas)
+══════════════════════════════════════ -->
+<script>
+const TQ = [
+/* ─── FÁCIL (1 pt c/u) ─── */
+{d:'fc',p:1,q:'¿Qué significan las siglas SMTP?',
+ o:['Simple Mail Transfer Protocol','Secure Mail Transfer Protocol','Standard Message Transfer Process','Simple Message Transmission Path'],
+ ok:0,ex:'SMTP (Simple Mail Transfer Protocol) es el protocolo estándar para el envío de correo entre servidores y desde el cliente al servidor de salida. Usa el puerto 25, 587 (STARTTLS) o 465 (TLS implícito).'},
+{d:'fc',p:1,q:'¿En qué puerto trabaja IMAP con cifrado TLS implícito (SSL)?',
+ o:['143','110','993','995'],
+ ok:2,ex:'El puerto 993 es el estándar para IMAP con TLS implícito. El puerto 143 es IMAP sin cifrar o con STARTTLS. Nunca deben usarse conexiones sin cifrar en entornos profesionales.'},
+{d:'fc',p:1,q:'¿Qué formato de archivo estándar se usa para exportar contactos de la libreta de direcciones?',
+ o:['.pdf','.vcf (vCard)','.ics','.opml'],
+ ok:1,ex:'vCard (.vcf), definido en RFC 6350, es el formato universal para el intercambio de contactos. Compatible con todos los clientes de correo, agendas móviles y CRMs.'},
+{d:'fc',p:1,q:'¿Qué protocolo se usa exclusivamente para ENVIAR correo electrónico?',
+ o:['IMAP','POP3','SMTP','FTP'],
+ ok:2,ex:'SMTP (Simple Mail Transfer Protocol) gestiona el envío de correo. IMAP y POP3 son protocolos de recepción/acceso, no de envío.'},
+{d:'fc',p:1,q:'¿Qué significa el acrónimo RSS?',
+ o:['Remote Server Sync','Really Simple Syndication','Rich Site Subscription','Rapid Send Service'],
+ ok:1,ex:'RSS significa "Really Simple Syndication". Es un formato XML que permite a los sitios web publicar sus actualizaciones para que los lectores de feeds las agreguen automáticamente.'},
+{d:'fc',p:1,q:'¿Qué protocolo utiliza Usenet para la distribución de artículos entre servidores y clientes?',
+ o:['HTTP','FTP','NNTP','IRC'],
+ ok:2,ex:'NNTP (Network News Transfer Protocol, RFC 3977) gestiona la distribución de artículos Usenet. Usa el puerto 119 sin cifrar y 563 con TLS.'},
+{d:'fc',p:1,q:'¿Qué extensión tienen los archivos de calendario exportados en formato estándar?',
+ o:['.xls','.ics','.vcf','.rss'],
+ ok:1,ex:'iCalendar (.ics), definido en RFC 5545, es el formato estándar para exportar e importar eventos, tareas y alarmas entre plataformas de calendario.'},
+{d:'fc',p:1,q:'¿Cuál es el límite de tamaño habitual para adjuntos en la mayoría de servidores de correo?',
+ o:['10 MB','50 MB','25 MB','5 MB'],
+ ok:2,ex:'La mayoría de servidores de correo (Gmail, Outlook, Exchange) limitan los adjuntos a 25 MB. Para ficheros mayores se recomienda usar enlaces a almacenamiento en la nube.'},
+{d:'fc',p:1,q:'¿Qué significa MUA en la arquitectura del sistema de correo electrónico?',
+ o:['Mail User Agent','Mail Upload Access','Message User App','Mail Unit Address'],
+ ok:0,ex:'MUA (Mail User Agent) es el cliente de correo del usuario final: Thunderbird, Outlook, Gmail web. Se encarga de redactar, enviar y recibir mensajes.'},
+{d:'fc',p:1,q:'¿Qué protocolo estándar abierto se usa para sincronizar calendarios entre cliente y servidor?',
+ o:['SMTP','CalDAV','IMAP','Exchange'],
+ ok:1,ex:'CalDAV (RFC 4791) es el protocolo estándar para sincronización de calendarios sobre HTTP/HTTPS. Es compatible con Thunderbird, Google Calendar, Nextcloud y la mayoría de clientes modernos.'},
+{d:'fc',p:1,q:'¿Qué significa CCO en el campo de destinatarios del correo electrónico?',
+ o:['Copia Con Origen','Copia Carbón Oculta','Correo Con Orden','Copia Con Opción'],
+ ok:1,ex:'CCO (Copia Carbón Oculta) o BCC (Blind Carbon Copy) permite enviar el correo a destinatarios que no son visibles entre sí. Fundamental para proteger la privacidad en envíos masivos.'},
+{d:'fc',p:1,q:'¿Qué versión del protocolo TLS es el estándar de cifrado recomendado en 2024?',
+ o:['SSL 3.0','TLS 1.0','TLS 1.1','TLS 1.3'],
+ ok:3,ex:'TLS 1.3 (2018) es el estándar de cifrado vigente en 2024. SSL y TLS 1.0/1.1 están oficialmente obsoletos y no deben usarse. TLS 1.2 también es aceptable.'},
+{d:'fc',p:1,q:'¿En qué carpeta del cliente de correo se guardan los mensajes en redacción que no han sido enviados?',
+ o:['Enviados','Borradores','Papelera','Plantillas'],
+ ok:1,ex:'La carpeta Borradores almacena mensajes en redacción guardados manualmente o de forma automática. Los mensajes permanecen ahí hasta ser enviados o descartados.'},
+{d:'fc',p:1,q:'¿Cuántas horas máximo se considera aceptable esperar para responder un correo en un entorno profesional?',
+ o:['1 hora','6 horas','24-48 horas','Una semana'],
+ ok:2,ex:'El estándar profesional establece un tiempo de respuesta máximo de 24-48 horas. Si no se puede atender el correo con normalidad, se debe activar el mensaje de ausencia (out of office).'},
+{d:'fc',p:1,q:'¿Qué tipo de acceso al correo electrónico no requiere instalar ningún software en el dispositivo?',
+ o:['IMAP','POP3','Exchange','Webmail'],
+ ok:3,ex:'El Webmail (Gmail, Outlook Web App, Roundcube) permite acceder al correo a través del navegador sin instalación. La desventaja es la dependencia total de la conectividad a Internet.'},
+
+/* ─── INTERMEDIO (2 pts c/u) ─── */
+{d:'me',p:2,q:'¿Qué protocolo de correo descarga los mensajes al dispositivo local y los elimina del servidor por defecto?',
+ o:['IMAP','SMTP','POP3','CalDAV'],
+ ok:2,ex:'POP3 (RFC 1939) descarga los mensajes al dispositivo y los elimina del servidor. Esto impide la sincronización entre dispositivos y es el motivo por el que no se recomienda en entornos profesionales con múltiples dispositivos.'},
+{d:'me',p:2,q:'¿Qué función de Microsoft Outlook desplaza automáticamente mensajes antiguos a un fichero .pst local?',
+ o:['AutoFilter','AutoArchive','AutoFormat','AutoConfig'],
+ ok:1,ex:'AutoArchive (Archivo automático) en Outlook mueve mensajes anteriores a una fecha configurada a un fichero .pst local, reduciendo el tamaño del buzón en el servidor y mejorando el rendimiento.'},
+{d:'me',p:2,q:'¿Cuál es el número RFC que define el protocolo CalDAV para la sincronización de calendarios?',
+ o:['RFC 1939','RFC 5545','RFC 4791','RFC 6350'],
+ ok:2,ex:'CalDAV está definido en el RFC 4791 (2007). Por su parte, RFC 5545 define el formato iCalendar (.ics), RFC 1939 define POP3 y RFC 6350 define vCard.'},
+{d:'me',p:2,q:'¿Qué formato de archivo XML permite exportar e importar listas de suscripciones RSS entre distintos lectores de feeds?',
+ o:['.xml','.rss','.opml','.atom'],
+ ok:2,ex:'OPML (Outline Processor Markup Language) es el formato estándar para exportar e importar listas de suscripciones RSS/Atom entre lectores de feeds. Es fundamental para migrar o hacer copias de seguridad.'},
+{d:'me',p:2,q:'¿Cuál de estos NO es un estándar de autenticación del dominio remitente para combatir el spam?',
+ o:['SPF','DKIM','DMARC','LDAP'],
+ ok:3,ex:'LDAP (Lightweight Directory Access Protocol) es un protocolo de directorio para consultar contactos y usuarios de una organización, no un estándar de autenticación de correo. SPF, DKIM y DMARC son los tres estándares de autenticación del dominio remitente.'},
+{d:'me',p:2,q:'¿Qué puerto usa SMTP con STARTTLS para el envío de correo desde clientes a servidores en 2024?',
+ o:['25','465','587','110'],
+ ok:2,ex:'El puerto 587 con STARTTLS es el estándar actual para el envío de correo desde clientes. El puerto 25 es para transferencia entre servidores, el 465 usa TLS implícito (también válido), y el 110 es POP3.'},
+{d:'me',p:2,q:'¿Qué protocolo de directorio permite consultar los contactos de toda una organización en tiempo real, sin necesidad de copias locales?',
+ o:['SMTP','LDAP','POP3','CalDAV'],
+ ok:1,ex:'LDAP (Lightweight Directory Access Protocol) permite acceder al directorio corporativo en tiempo real. Los clientes de correo consultan LDAP para autocompletar direcciones de todos los empleados sin descargar la libreta completa.'},
+{d:'me',p:2,q:'Al modificar un evento periódico del calendario, ¿qué tres opciones ofrece el cliente al usuario?',
+ o:['Solo permite borrar toda la serie','Pregunta si aplica a: solo este, este y siguientes, o a todos','Solo se puede editar el primer evento de la serie','Crea automáticamente un evento nuevo sin modificar la serie'],
+ ok:1,ex:'Los clientes de calendario (Outlook, Google Calendar, Thunderbird) siempre preguntan el alcance de la modificación: solo la ocurrencia actual, esta y las siguientes, o todas las ocurrencias de la serie.'},
+{d:'me',p:2,q:'¿Qué extensión de archivo tienen las plantillas de correo guardadas en Microsoft Outlook?',
+ o:['.msg','.pst','.oft','.eml'],
+ ok:2,ex:'.oft (Outlook Form Template) es el formato para guardar plantillas de correo en Outlook. Los ficheros .msg son mensajes guardados, .pst son ficheros de datos y .eml es el formato estándar de mensaje individual.'},
+{d:'me',p:2,q:'¿Cuál es la definición más precisa de "netiqueta"?',
+ o:['Un protocolo de transferencia de red','Normas de conducta aceptadas en las comunicaciones electrónicas','Un cliente de correo de código abierto multiplataforma','Un sistema de filtrado automático de spam'],
+ ok:1,ex:'La netiqueta (network etiquette) agrupa las convenciones de comportamiento aceptable en las comunicaciones electrónicas. Su incumplimiento genera conflictos, ineficiencias y mala imagen profesional.'},
+{d:'me',p:2,q:'¿Cuándo NO se debe usar el enlace "darse de baja" (unsubscribe) de un correo electrónico?',
+ o:['En newsletters de empresas conocidas y de confianza','En correos sospechosos o de phishing','En boletines informativos corporativos','En publicidad de tiendas donde has comprado'],
+ ok:1,ex:'En correos sospechosos, usar el enlace "unsubscribe" puede confirmar al atacante que la dirección está activa, lo que provoca más spam o ataques dirigidos. Solo se debe usar en fuentes legítimas y conocidas.'},
+{d:'me',p:2,q:'¿Qué tipo de entrada del calendario afecta únicamente al propio usuario sin generar convocatorias a otras personas?',
+ o:['Reunión','Cita','Evento de todo el día','Recordatorio automático'],
+ ok:1,ex:'La Cita es una entrada personal del calendario con fecha y hora de inicio/fin que solo afecta al propio usuario. La Reunión, en cambio, genera solicitudes de aceptación para otros participantes.'},
+{d:'me',p:2,q:'¿Qué dos organismos españoles publican feeds RSS con alertas y avisos de ciberseguridad?',
+ o:['INCIBE-CERT y CCN-CERT','Google Spain y Microsoft España','Solo la agencia europea ENISA','El Ministerio de Educación'],
+ ok:0,ex:'INCIBE-CERT (Instituto Nacional de Ciberseguridad) atiende al ciudadano y empresas privadas. CCN-CERT (Centro Criptológico Nacional) atiende a las Administraciones Públicas. Ambos publican feeds RSS de alertas.'},
+{d:'me',p:2,q:'¿Cuál es el RFC que define el formato iCalendar (.ics) para el intercambio de eventos y tareas?',
+ o:['RFC 4791','RFC 1939','RFC 5545','RFC 6350'],
+ ok:2,ex:'RFC 5545 define el formato iCalendar (.ics). No confundir con RFC 4791 (CalDAV, protocolo de sincronización) ni RFC 6350 (vCard, formato de contactos).'},
+{d:'me',p:2,q:'¿Qué alternativa al formato RSS, definida en el RFC 4287, se considera técnicamente más rigurosa?',
+ o:['JSON Feed','Atom','OPML','RSS 3.0'],
+ ok:1,ex:'Atom (RFC 4287) resuelve varias ambigüedades de la especificación RSS 2.0, tiene una semántica más clara y es extensible. La mayoría de lectores modernos son compatibles con ambos formatos.'},
+{d:'me',p:2,q:'¿Cuál de estas NO es una acción habitual que puede realizar una regla de filtrado de correo?',
+ o:['Mover el mensaje a una carpeta','Marcar el mensaje como leído','Cambiar la contraseña de la cuenta','Reenviar el mensaje a otro destinatario'],
+ ok:2,ex:'Las reglas de filtrado pueden mover, copiar, marcar, etiquetar, reenviar o eliminar mensajes, pero nunca modificar las credenciales de la cuenta. "Cambiar la contraseña" no es una acción de filtro.'},
+{d:'me',p:2,q:'Según la estrategia de categorización por colores de la UD8, ¿qué color se asigna a los mensajes "Urgentes"?',
+ o:['Azul','Verde','Rojo','Gris'],
+ ok:2,ex:'En el sistema de categorización recomendado: Rojo = Urgente (acción inmediata), Naranja = Pendiente, Verde = Resuelto/Archivar, Azul = Referencia, Gris = Informativo sin acción requerida.'},
+{d:'me',p:2,q:'¿Qué es un filtro bayesiano en el contexto del correo electrónico?',
+ o:['Un tipo de cifrado simétrico para correo','Un filtro antispam que aprende del comportamiento del usuario para mejorar su precisión','Un protocolo de autenticación del dominio remitente','Un tipo de firma digital para mensajes'],
+ ok:1,ex:'El filtro bayesiano analiza estadísticamente las palabras en los mensajes y aprende del comportamiento del usuario (qué marca como spam y qué no) para mejorar progresivamente la detección de correo no deseado.'},
+{d:'me',p:2,q:'¿Qué significa el acrónimo DKIM?',
+ o:['Domain Key Internet Message','DomainKeys Identified Mail','Digital Key Internet Mail','Domain Keystore Integrated Mail'],
+ ok:1,ex:'DKIM (DomainKeys Identified Mail) añade una firma criptográfica en la cabecera del mensaje que permite al servidor receptor verificar que el mensaje fue enviado legítimamente por el dominio declarado y que no fue alterado.'},
+{d:'me',p:2,q:'¿Qué formato de backup permite exportar el buzón completo de Thunderbird de forma portable entre sistemas operativos?',
+ o:['.pst','.oft','.mbox','.eml individual'],
+ ok:2,ex:'.mbox es el formato estándar portátil para exportar buzones en Thunderbird. Es un fichero de texto plano que concatena todos los mensajes. Outlook usa .pst, que es propietario de Microsoft.'},
+
+/* ─── DIFÍCIL (3 pts c/u) ─── */
+{d:'df',p:3,q:'¿Qué número RFC de 2021 actualiza la especificación IMAP4 a IMAP4rev2?',
+ o:['RFC 3501','RFC 9051','RFC 1939','RFC 2822'],
+ ok:1,ex:'RFC 9051 (agosto 2021) define IMAP4rev2, la versión más reciente de IMAP. El RFC 3501 definía IMAP4rev1 (2003). RFC 1939 define POP3 y RFC 2822 el formato de mensajes de Internet.'},
+{d:'df',p:3,q:'¿En qué año deshabilitó Microsoft la autenticación básica (usuario+contraseña directa) en Microsoft 365?',
+ o:['2020','2021','2022','2023'],
+ ok:2,ex:'Microsoft deshabilitó definitivamente la autenticación básica en Microsoft 365 en octubre de 2022, obligando a los clientes a usar OAuth 2.0 o Modern Authentication para conectarse a Exchange Online.'},
+{d:'df',p:3,q:'¿Qué despacho de abogados envió el primer spam masivo documentado a la red Usenet el 12 de abril de 1994?',
+ o:['Dewey & Leboeuf','Canter & Siegel','Sullivan & Cromwell','Baker & McKenzie'],
+ ok:1,ex:'Laurence Canter y Martha Siegel, del despacho Canter & Siegel, publicaron un anuncio de servicios de inmigración en miles de grupos de Usenet simultáneamente. Fue el primer spam masivo documentado de Internet.'},
+{d:'df',p:3,q:'¿Qué componente del estándar iCalendar representa una tarea con fecha límite pero sin hora de inicio específica?',
+ o:['VEVENT','VTODO','VALARM','VFREEBUSY'],
+ ok:1,ex:'VTODO representa una tarea (To-Do) en el estándar iCalendar. VEVENT es un evento del calendario, VALARM define alarmas/recordatorios, y VFREEBUSY indica la disponibilidad para programar reuniones.'},
+{d:'df',p:3,q:'¿Cuál de estos lectores RSS es completamente autoalojable, de código abierto y proporciona API compatible con clientes móviles (EasyRSS, NetNewsWire)?',
+ o:['Feedly','Google Reader','FreshRSS','Outlook'],
+ ok:2,ex:'FreshRSS es un lector RSS de código abierto, autoalojable, con API compatible con múltiples aplicaciones móviles. Miniflux es otra alternativa similar. Feedly es de pago/freemium y no autoalojable.'},
+{d:'df',p:3,q:'¿Qué dos legislaciones españolas y europeas regulan la obligatoriedad de incluir cláusula de confidencialidad en los correos corporativos?',
+ o:['Solo el Código Civil español','RGPD (europeo) y LOPD-GDD (español)','Solo la Ley de Servicios de la Sociedad de la Información (LSSI)','El Estatuto de los Trabajadores únicamente'],
+ ok:1,ex:'El RGPD (Reglamento General de Protección de Datos, UE) y la LOPD-GDD (Ley Orgánica de Protección de Datos y Garantía de Derechos Digitales, España) regulan la protección de datos personales y recomiendan las cláusulas de confidencialidad en comunicaciones corporativas.'},
+{d:'df',p:3,q:'¿Cuál es el RFC que define actualmente la especificación del formato vCard para el intercambio de contactos?',
+ o:['RFC 2426','RFC 5545','RFC 6350','RFC 4287'],
+ ok:2,ex:'RFC 6350 (agosto 2011) define vCard versión 4.0, la especificación actual. RFC 2426 definía vCard 3.0 (obsoleto). No confundir con RFC 5545 (iCalendar) ni RFC 4287 (Atom).'},
+{d:'df',p:3,q:'¿Cuál es la ventaja técnica fundamental de OAuth 2.0 frente a la autenticación básica en clientes de correo?',
+ o:['Es significativamente más rápido en la conexión','No expone la contraseña al cliente: solo gestiona un token de acceso revocable','No requiere contraseña de ningún tipo','Funciona sin necesidad de conexión a Internet'],
+ ok:1,ex:'Con OAuth 2.0, el cliente nunca maneja la contraseña real del usuario. Solo recibe un token de acceso que puede revocarse en cualquier momento sin cambiar la contraseña. Esto limita enormemente el impacto de un cliente comprometido.'},
+{d:'df',p:3,q:'¿Cuál es la diferencia técnica precisa entre SPF y DKIM como estándares de autenticación de correo?',
+ o:['Son exactamente equivalentes, solo cambia el nombre','SPF verifica qué servidores pueden enviar por el dominio; DKIM firma criptográficamente el contenido del mensaje','DKIM verifica los servidores y SPF firma el mensaje','Ambos son protocolos de cifrado del cuerpo del mensaje'],
+ ok:1,ex:'SPF (Sender Policy Framework) es un registro DNS que lista los servidores IP autorizados a enviar correo en nombre del dominio. DKIM añade una firma criptográfica al mensaje que permite verificar su integridad y origen. DMARC los combina con una política de actuación.'},
+{d:'df',p:3,q:'¿Qué indica exactamente el modo de cifrado STARTTLS en la configuración de un servidor SMTP?',
+ o:['La conexión usa TLS desde el primer byte, como HTTPS','La conexión inicia en texto plano en el mismo puerto y luego negocia la subida a TLS','No hay ningún cifrado disponible en el servidor','Se requiere un certificado digital instalado en el dispositivo cliente'],
+ ok:1,ex:'STARTTLS es un comando que permite a una conexión inicialmente sin cifrar "actualizarse" a TLS dentro de la misma sesión TCP. Diferente del TLS implícito (SSL), donde toda la conexión nace ya cifrada (puertos 993, 995, 465).'},
+{d:'df',p:3,q:'¿Qué protocolo de comunicación usa el puerto TCP 563 con cifrado TLS?',
+ o:['IMAP seguro (IMAPS)','SMTP con TLS implícito','NNTP seguro para Usenet (NNTPS)','POP3 seguro (POP3S)'],
+ ok:2,ex:'El puerto 563 es NNTPS: NNTP (Network News Transfer Protocol, Usenet) con TLS implícito. IMAPS usa 993, POP3S usa 995 y SMTPS usa 465.'},
+{d:'df',p:3,q:'¿Qué nivel de permiso de calendario compartido en Exchange/Microsoft 365 permite al receptor crear, modificar y eliminar eventos en el calendario ajeno?',
+ o:['Solo disponibilidad','Detalles limitados','Detalles completos','Editor'],
+ ok:3,ex:'El nivel "Editor" otorga control total sobre el calendario ajeno: crear, modificar y eliminar eventos. "Solo disponibilidad" solo muestra libre/ocupado; "Detalles completos" permite ver toda la información pero no modificar.'},
+{d:'df',p:3,q:'¿Qué API de Microsoft permite el acceso programático a Exchange Server mediante una interfaz SOAP/HTTP?',
+ o:['MAPI (nativo)','ActiveSync','EWS (Exchange Web Services)','CalDAV para Exchange'],
+ ok:2,ex:'EWS (Exchange Web Services) es la API HTTP/SOAP de Microsoft para acceso programático a Exchange. MAPI es el protocolo nativo de Outlook, ActiveSync es para dispositivos móviles, y CalDAV es el estándar abierto (no específico de Exchange).'},
+{d:'df',p:3,q:'En el contexto de la vigilancia tecnológica, ¿cuál es la ventaja diferencial del RSS frente al seguimiento de fuentes a través de redes sociales?',
+ o:['Es más moderno y tiene mejor interfaz visual','Garantiza recibir el 100% de los artículos publicados sin filtros algorítmicos ni publicidad','Tiene más usuarios activos globalmente','Permite comentar directamente en los artículos de las fuentes'],
+ ok:1,ex:'RSS garantiza que recibes TODOS los artículos publicados por las fuentes suscritas, en el orden cronológico de publicación, sin que ningún algoritmo filtre, reordene o promocione contenido. Es la herramienta más fiable para vigilancia técnica profesional.'},
+{d:'df',p:3,q:'¿Qué función realiza el protocolo Autodiscover (Microsoft) / Autoconfig (Mozilla) en los clientes de correo modernos?',
+ o:['Cifra automáticamente las contraseñas almacenadas en el cliente','Detecta automáticamente los parámetros del servidor (IMAP, SMTP, puertos, cifrado) a partir de la dirección de email','Filtra el spam antes de que llegue al cliente','Sincroniza el calendario con el servidor de forma automática'],
+ ok:1,ex:'Autodiscover (Microsoft, para Exchange) y Autoconfig (Mozilla, para Thunderbird) consultan registros DNS o una URL específica del dominio para obtener automáticamente los parámetros de configuración del servidor, eliminando la necesidad de introducirlos manualmente.'}
+];
+
+/* ── Estado del trivial ── */
+let tCur = 0, tScore = 0, tDone = false, tMaxPts = 0;
+TQ.forEach(q => tMaxPts += q.p);  // = 100
+
+function openTrival() {
+  document.getElementById('tov').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  showTScreen('tIntro');
+}
+
+function closeTrival() {
+  document.getElementById('tov').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function showTScreen(id) {
+  ['tIntro','tGame','tResult'].forEach(s => {
+    document.getElementById(s).style.display = s === id ? 'block' : 'none';
+  });
+  document.getElementById('tlivescore').style.display = id === 'tGame' ? 'block' : 'none';
+}
+
+function startTrival() {
+  tCur = 0; tScore = 0; tDone = false;
+  showTScreen('tGame');
+  loadTQ();
+}
+
+function loadTQ() {
+  const q = TQ[tCur];
+  const diffLabels = {fc:'🟢 Fácil · 1 punto', me:'🟠 Intermedio · 2 puntos', df:'🔴 Difícil · 3 puntos'};
+  const diffCls = {fc:'fc', me:'me', df:'df'};
+
+  document.getElementById('tprogb').style.width = (tCur / TQ.length * 100) + '%';
+  document.getElementById('tprog-txt').textContent = 'Pregunta ' + (tCur + 1) + ' de ' + TQ.length;
+  document.getElementById('tprog-pts').textContent = tScore + ' / ' + tMaxPts + ' pts';
+  document.getElementById('tscoreLive').textContent = tScore;
+
+  const diff = document.getElementById('tdiff');
+  diff.textContent = diffLabels[q.d];
+  diff.className = 'dbadge ' + diffCls[q.d];
+
+  document.getElementById('tqtxt').textContent = q.q;
+
+  const optsEl = document.getElementById('topts');
+  optsEl.innerHTML = '';
+  q.o.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'topt';
+    b.textContent = String.fromCharCode(65 + i) + ') ' + opt;
+    b.onclick = () => pickT(i);
+    optsEl.appendChild(b);
+  });
+
+  const fb = document.getElementById('tfb');
+  fb.className = 'tfb'; fb.textContent = '';
+  const nx = document.getElementById('tnext');
+  nx.className = 'tnext'; nx.textContent = '';
+  tDone = false;
+
+  // Scroll al top del modal
+  document.querySelector('.tmod').scrollTop = 0;
+}
+
+function pickT(i) {
+  if (tDone) return;
+  tDone = true;
+  const q = TQ[tCur];
+  const correct = i === q.ok;
+
+  document.querySelectorAll('.topt').forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.ok) b.classList.add('tok');
+    else if (j === i && !correct) b.classList.add('ter');
+  });
+
+  if (correct) {
+    tScore += q.p;
+    document.getElementById('tscoreLive').textContent = tScore;
+  }
+
+  const fb = document.getElementById('tfb');
+  fb.textContent = (correct ? '✓ Correcto (+' + q.p + ' pt' + (q.p > 1 ? 's' : '') + '). ' : '✗ Incorrecto. ') + q.ex;
+  fb.className = 'tfb show ' + (correct ? 'tok' : 'ter');
+
+  const nx = document.getElementById('tnext');
+  nx.className = 'tnext show';
+  nx.textContent = tCur < TQ.length - 1 ? 'Siguiente pregunta →' : '🏁 Ver mis resultados';
+}
+
+function nextTrival() {
+  tCur++;
+  if (tCur < TQ.length) { loadTQ(); return; }
+  showTrivialResult();
+}
+
+function showTrivialResult() {
+  showTScreen('tResult');
+  const pct = Math.round(tScore / tMaxPts * 100);
+
+  document.getElementById('tscore-final').textContent = tScore;
+
+  const bar = document.getElementById('tres-bar');
+  bar.style.width = '0%';
+  setTimeout(() => { bar.style.width = pct + '%'; }, 100);
+
+  let medal, title, msg, barClass, pdfLocked;
+
+  if (tScore >= 80) {
+    medal = '🥇'; title = '¡Campeón/a! Resultado excepcional';
+    msg = 'Dominas completamente los contenidos de la UD8. Tu conocimiento técnico es sobresaliente. ¡El PDF de respuestas es tuyo!';
+    barClass = 'gold'; pdfLocked = false;
+  } else if (tScore >= 70) {
+    medal = '🥈'; title = '¡Excelente resultado!';
+    msg = 'Gran nivel de conocimiento. Has superado el umbral del premio. Descarga el PDF y repasa los conceptos fallados.';
+    barClass = 'silver'; pdfLocked = false;
+  } else if (tScore >= 50) {
+    medal = '🥉'; title = 'Buen intento, ¡casi!';
+    msg = 'Buen nivel, pero necesitas ' + (70 - tScore) + ' punto' + (70 - tScore > 1 ? 's' : '') + ' más para desbloquear el PDF. Repasa los resúmenes y vuelve a intentarlo.';
+    barClass = 'bronze'; pdfLocked = true;
+  } else {
+    medal = '📚'; title = 'Necesitas repasar más';
+    msg = 'Revisa los contenidos de las sesiones con más atención. ¡Con estudio y práctica puedes superar los 70 puntos!';
+    barClass = 'fail'; pdfLocked = true;
+  }
+
+  bar.className = 'tres-bar ' + barClass;
+  document.getElementById('tmedal').textContent = medal;
+  document.getElementById('tres-title').textContent = title;
+  document.getElementById('tres-msg').textContent = msg;
+
+  const pdfBtn = document.getElementById('tbtn-pdf');
+  const lockMsg = document.getElementById('tlock-msg');
+  if (pdfLocked) {
+    pdfBtn.disabled = true;
+    lockMsg.textContent = '🔒 PDF bloqueado. Necesitas ≥ 70 puntos. Te faltan ' + (70 - tScore) + ' pts.';
+  } else {
+    pdfBtn.disabled = false;
+    lockMsg.textContent = '🔓 ¡Premio desbloqueado! Pulsa para descargar el PDF.';
+    lockMsg.style.color = '#1a9e4a';
+  }
+}
+
+function restartTrival() {
+  tCur = 0; tScore = 0; tDone = false;
+  showTScreen('tIntro');
+  document.querySelector('.tmod').scrollTop = 0;
+}
+
+function generateTrivialPDF() {
+  const win = window.open('', '_blank');
+  const diffs = {fc:'🟢 FÁCIL (1 punto)', me:'🟠 INTERMEDIO (2 puntos)', df:'🔴 DIFÍCIL (3 puntos)'};
+  const groups = {fc: TQ.filter(q=>q.d==='fc'), me: TQ.filter(q=>q.d==='me'), df: TQ.filter(q=>q.d==='df')};
+  let html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<title>Respuestas Trivial UD8</title>
+<style>
+  body{font-family:'Segoe UI',Arial,sans-serif;max-width:820px;margin:0 auto;padding:2rem;color:#1a2332;line-height:1.6}
+  h1{color:#0a4f8c;font-size:1.8rem;margin-bottom:.3rem}
+  .subtitle{color:#5a6a7a;margin-bottom:.3rem;font-size:.95rem}
+  .score-box{background:linear-gradient(135deg,#0a4f8c,#1a7fd4);color:#fff;border-radius:12px;
+    padding:1.2rem 1.8rem;margin:1.5rem 0;display:flex;gap:2rem;align-items:center}
+  .score-num{font-size:3rem;font-weight:900;line-height:1}
+  .score-lbl{font-size:.85rem;opacity:.85}
+  .medal{font-size:2.5rem}
+  .section-hdr{background:#0a4f8c;color:#fff;padding:.5rem 1rem;border-radius:8px;
+    font-size:.9rem;font-weight:700;margin:2rem 0 1rem}
+  .q-block{border:1px solid #dde4f0;border-radius:10px;padding:1rem 1.2rem;margin-bottom:1rem;page-break-inside:avoid}
+  .q-num{font-size:.72rem;color:#5a6a7a;font-weight:700;text-transform:uppercase;margin-bottom:.3rem}
+  .q-text{font-weight:700;margin-bottom:.7rem;font-size:.95rem}
+  .opt{padding:.22rem .5rem;border-radius:5px;font-size:.88rem;margin-bottom:.2rem;display:flex;gap:.5rem}
+  .opt.correct{background:#d4f7e0;font-weight:700;color:#0d4d1f}
+  .opt span.check{color:#27ae60;font-weight:900}
+  .explanation{background:#f0f5fb;border-left:3px solid #1a7fd4;padding:.5rem .8rem;
+    border-radius:0 6px 6px 0;font-size:.83rem;color:#1a2332;margin-top:.6rem}
+  .footer{text-align:center;margin-top:2.5rem;color:#5a6a7a;font-size:.8rem;border-top:1px solid #dde4f0;padding-top:1rem}
+  @media print{
+    button{display:none}
+    .score-box{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .section-hdr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .opt.correct{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style></head><body>
+<button onclick="window.print()" style="background:#e67300;color:#fff;border:none;padding:.7rem 1.8rem;border-radius:8px;cursor:pointer;font-size:.95rem;font-weight:700;margin-bottom:1.5rem">🖨️ Guardar como PDF (Ctrl+P)</button>
+<h1>🏆 Trivial UD8 — Respuestas Completas</h1>
+<div class="subtitle">Gestión de Correo y Agenda Electrónica · Módulo SMR · Estándares 2024</div>
+<div class="subtitle">Generado el ${new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'})}</div>
+<div class="score-box">
+  <div class="medal">${tScore>=80?'🥇':tScore>=70?'🥈':tScore>=50?'🥉':'📚'}</div>
+  <div><div class="score-num">${tScore}<span style="font-size:1.4rem"> / 100</span></div>
+  <div class="score-lbl">puntos obtenidos · ${Math.round(tScore/tMaxPts*100)}% de acierto</div></div>
+</div>`;
+
+  let globalIdx = 1;
+  ['fc','me','df'].forEach(diff => {
+    html += `<div class="section-hdr">${diffs[diff]}</div>`;
+    groups[diff].forEach(q => {
+      html += `<div class="q-block">
+        <div class="q-num">Pregunta ${globalIdx++}</div>
+        <div class="q-text">${q.q}</div>`;
+      q.o.forEach((opt, i) => {
+        const isOk = i === q.ok;
+        html += `<div class="opt ${isOk?'correct':''}">
+          <span class="check">${isOk?'✓':'○'}</span>
+          <span>${String.fromCharCode(65+i)}) ${opt}</span>
+        </div>`;
+      });
+      html += `<div class="explanation">📖 ${q.ex}</div></div>`;
+    });
+  });
+
+  html += `<div class="footer">
+    UD8 · Gestión de Correo y Agenda Electrónica · SMR — Sistemas Microinformáticos y Ofimática<br>
+    Recurso educativo generado automáticamente
+  </div></body></html>`;
+
+  win.document.write(html);
+  win.document.close();
+  win.focus();
+}
 </script>
 </body>
 </html>
